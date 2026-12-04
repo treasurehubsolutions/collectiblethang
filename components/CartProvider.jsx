@@ -1,6 +1,7 @@
 'use client'
 import { createContext, useContext, useState, useEffect } from 'react'
 import { useLang } from './LangProvider'
+import { FREE_SHIPPING_MIN_CAD } from '../lib/shipping'
 
 const CartCtx = createContext({ items: [], total: 0, promoDiscount: 0, addItem: () => {}, removeItem: () => {}, clearCart: () => {} })
 export function useCart() { return useContext(CartCtx) }
@@ -40,6 +41,7 @@ export function calcPromo(items) {
 
 export default function CartProvider({ children }) {
   const { lang } = useLang()
+  const fr = lang === 'fr'
   const [items, setItems] = useState([])
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -106,11 +108,11 @@ export default function CartProvider({ children }) {
           <div onClick={() => setOpen(false)} style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.6)' }} />
           <div style={{ position: 'relative', width: 380, maxWidth: '100vw', background: '#0d0d18', borderLeft: '1px solid #1c1c28', height: '100vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', padding: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <div style={{ fontFamily: 'Bebas Neue', fontSize: 22, letterSpacing: 2, color: '#c9a227' }}>PANIER</div>
-              <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', color: '#888', fontSize: 22, cursor: 'pointer' }}>✕</button>
+              <div style={{ fontFamily: 'Bebas Neue', fontSize: 22, letterSpacing: 2, color: '#c9a227' }}>{fr ? 'PANIER' : 'CART'}</div>
+              <button onClick={() => setOpen(false)} aria-label={fr ? 'Fermer le panier' : 'Close cart'} style={{ background: 'none', border: 'none', color: '#888', fontSize: 22, cursor: 'pointer' }}>✕</button>
             </div>
             {items.length === 0 ? (
-              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#555', fontSize: 14 }}>Votre panier est vide</div>
+              <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#555', fontSize: 14 }}>{fr ? 'Votre panier est vide' : 'Your cart is empty'}</div>
             ) : (
               <>
                 {/* Bannière promo */}
@@ -118,11 +120,15 @@ export default function CartProvider({ children }) {
                   <div style={{ background: promoDiscount > 0 ? 'rgba(74,222,128,.08)' : 'rgba(201,162,39,.08)', border: `1px solid ${promoDiscount > 0 ? 'rgba(74,222,128,.3)' : 'rgba(201,162,39,.3)'}`, borderRadius: 8, padding: '10px 14px', marginBottom: 12, fontSize: 12 }}>
                     {promoDiscount > 0 ? (
                       <div style={{ color: '#4ade80', fontWeight: 700 }}>
-                        🎉 Promo appliquée : {promoFreeCount} Hot Wheels gratuit{promoFreeCount > 1 ? 's' : ''} (−CA${promoDiscount.toFixed(2)})
+                        🎉 {fr
+                          ? `Promo appliquée : ${promoFreeCount} Hot Wheels gratuit${promoFreeCount > 1 ? 's' : ''}`
+                          : `Promo applied: ${promoFreeCount} free Hot Wheels`} (−CA${promoDiscount.toFixed(2)})
                       </div>
                     ) : (
                       <div style={{ color: '#c9a227' }}>
-                        🔥 Encore {promoNeeded} Hot Wheels pour en avoir 1 GRATUIT !
+                        🔥 {fr
+                          ? `Encore ${promoNeeded} Hot Wheels pour en avoir 1 GRATUIT !`
+                          : `Add ${promoNeeded} more Hot Wheels to get 1 FREE!`}
                       </div>
                     )}
                   </div>
@@ -149,11 +155,11 @@ export default function CartProvider({ children }) {
                               style={{ background: '#1c1c28', border: 'none', color: item.qty >= maxQty ? '#333' : '#888', width: 22, height: 22, borderRadius: 4, cursor: item.qty >= maxQty ? 'not-allowed' : 'pointer', fontSize: 14 }}>+</button>
                           </div>
                           {item.qty >= maxQty && (
-                            <div style={{ fontSize: 9, color: '#cc1100', marginTop: 2 }}>Stock max atteint</div>
+                            <div style={{ fontSize: 9, color: '#cc1100', marginTop: 2 }}>{fr ? 'Stock max atteint' : 'Max stock reached'}</div>
                           )}
                           <div style={{ fontFamily: 'Bebas Neue', fontSize: 16, color: '#c9a227', marginTop: 2 }}>CA${(item.price * item.qty).toFixed(2)}</div>
                         </div>
-                        <button onClick={() => removeItem(item.id)} style={{ background: 'none', border: 'none', color: '#555', cursor: 'pointer', fontSize: 16, padding: '0 4px' }}>✕</button>
+                        <button onClick={() => removeItem(item.id)} aria-label={fr ? 'Retirer l’article' : 'Remove item'} style={{ background: 'none', border: 'none', color: '#555', cursor: 'pointer', fontSize: 16, padding: '0 4px' }}>✕</button>
                       </div>
                     )
                   })}
@@ -162,11 +168,11 @@ export default function CartProvider({ children }) {
                   {promoDiscount > 0 && (
                     <>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 12 }}>
-                        <span style={{ color: '#666' }}>Sous-total</span>
+                        <span style={{ color: '#666' }}>{fr ? 'Sous-total' : 'Subtotal'}</span>
                         <span style={{ color: '#666' }}>CA${subtotal.toFixed(2)}</span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, fontSize: 12 }}>
-                        <span style={{ color: '#4ade80' }}>🎉 Promo 3 pour 2</span>
+                        <span style={{ color: '#4ade80' }}>🎉 {fr ? 'Promo 3 pour 2' : '3 for 2 promo'}</span>
                         <span style={{ color: '#4ade80' }}>−CA${promoDiscount.toFixed(2)}</span>
                       </div>
                     </>
@@ -174,6 +180,14 @@ export default function CartProvider({ children }) {
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
                     <span style={{ color: '#888' }}>Total</span>
                     <span style={{ fontFamily: 'Bebas Neue', fontSize: 22, color: '#c9a227' }}>CA${total.toFixed(2)}</span>
+                  </div>
+                  {/* Meme seuil que FREE_SHIPPING_MIN_CAD (lib/shipping.js) ; calcule apres promo pour ne jamais sur-promettre */}
+                  <div style={{ marginBottom: 12, fontSize: 12, color: total >= FREE_SHIPPING_MIN_CAD ? '#4ade80' : '#a0a0ae' }}>
+                    {total >= FREE_SHIPPING_MIN_CAD
+                      ? (fr ? '🚚 Livraison gratuite au Canada !' : '🚚 Free shipping in Canada!')
+                      : (fr
+                        ? `🚚 Plus que CA$${(FREE_SHIPPING_MIN_CAD - total).toFixed(2)} pour la livraison gratuite au Canada`
+                        : `🚚 CA$${(FREE_SHIPPING_MIN_CAD - total).toFixed(2)} away from free shipping in Canada`)}
                   </div>
                   <div style={{ background: '#1a1200', border: '1px solid #c9a227', borderRadius: 6, padding: '8px 12px', marginBottom: 12, display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <span style={{ fontSize: 13, flexShrink: 0 }}>⚠️</span>
@@ -185,7 +199,7 @@ export default function CartProvider({ children }) {
                     </p>
                   </div>
                   <a href="/checkout" style={{ display: 'block', background: '#cc1100', color: '#fff', textAlign: 'center', padding: '14px', borderRadius: 8, fontWeight: 800, fontSize: 15, textDecoration: 'none' }}>
-                    Passer la commande →
+                    {fr ? 'Passer la commande →' : 'Checkout →'}
                   </a>
                 </div>
               </>

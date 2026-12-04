@@ -2,7 +2,8 @@ export const dynamic = 'force-dynamic'
 export const fetchCache = 'force-no-store'
 export const revalidate = 0
 import { createClient } from '@supabase/supabase-js'
-import { cleanTitle, guessBrand, feedCondition, fallbackDescription } from '../../../lib/seo'
+import { cleanTitle, guessBrand, feedCondition, fallbackDescription, isPresale, cleanDescription, isKnockoff } from '../../../lib/seo'
+import { usCartRate, FREE_SHIPPING_MIN_CAD } from '../../../lib/shipping'
 
 const SITE_URL = 'https://theshelfcartel.com'
 const DEFAULT_CONDITION = 'new'
@@ -40,6 +41,7 @@ export async function GET() {
       .select('*')
       .eq('enabled', true)
       .gt('stock', 0)
+      .order('id')
       .range(from, from + 999)
     if (error || !data || data.length === 0) break
     all = [...all, ...data]
@@ -47,15 +49,18 @@ export async function GET() {
     from += 1000
   }
 
-  // Filtrer produits sans image ni prix
-  const valid = all.filter(p => p.price > 0 && p.photos && p.photos.length > 0 && p.photos[0])
+  // Filtrer produits sans image ni prix, les preventes (elles ne doivent pas etre declarees "in_stock") et les copies non officielles
+  const valid = all.filter(p => p.price > 0 && p.photos && p.photos.length > 0 && p.photos[0] && !isPresale(p) && !isKnockoff(p))
   console.log(`Feed: ${all.length} total enabled, ${valid.length} with photos/price`)
 
   const items = valid.map(p => {
     const isSmall = ['Hot Wheels', 'Hot Wheels Premium', 'Matchbox'].includes(p.category)
 
-    const shipCA = isSmall ? '12.99' : '24.99'
-    const shipUS = isSmall ? '15.99' : '29.99'
+    // Livraison gratuite au paiement a partir du seuil : la declarer aussi a Google
+    const free = Number(p.price) >= FREE_SHIPPING_MIN_CAD
+    const shipCA = free ? '0.00' : isSmall ? '12.99' : '24.99'
+    // Meme calcul qu'au paiement : le port declare a Google ne doit pas etre inferieur au port facture
+    const shipUS = usCartRate([p]).toFixed(2) // USA : jamais gratuit (ordre d'Alex, 2026-12-04)
 
     const additionalImages = (p.photos || []).slice(1, 10)
       .map(url => `<g:additional_image_link>${escapeXml(url)}</g:additional_image_link>`)
@@ -75,7 +80,7 @@ export async function GET() {
     <g:product_type><![CDATA[${p.category}]]></g:product_type>
     <g:identifier_exists>no</g:identifier_exists>
     ${p.weight ? `<g:shipping_weight>${(p.weight / 1000).toFixed(3)} kg</g:shipping_weight>` : ''}
-    <description><![CDATA[${String(p.description || fallbackDescription(p)).replace(/]]>/g, ']]&gt;').slice(0, 5000)}]]></description>
+    <description><![CDATA[${String(cleanDescription(p.description) || fallbackDescription(p)).replace(/]]>/g, ']]&gt;').slice(0, 5000)}]]></description>
     <g:shipping>
       <g:country>CA</g:country>
       <g:price>${shipCA} CAD</g:price>

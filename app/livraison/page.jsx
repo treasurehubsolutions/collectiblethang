@@ -17,7 +17,7 @@ export default function LivraisonPage() {
         <span aria-hidden="true" style={{fontSize:32}}>🎉</span>
         <div>
           <div style={{fontWeight:800,fontSize:16,color:'#e8b820',marginBottom:4}}>
-            {en ? 'Free shipping on orders $150+ CA / $110+ US' : 'Livraison gratuite dès 150 $ CA / 110 $ US'}
+            {en ? 'Free shipping in Canada on orders $150+ CA' : 'Livraison gratuite au Canada dès 150 $ CA'}
           </div>
           <div style={{fontSize:13,color:'#a0a0ae'}}>
             {en ? 'Applies automatically at checkout' : "S'applique automatiquement au paiement"}
@@ -32,37 +32,56 @@ export default function LivraisonPage() {
       </S>
 
       {/* Canada rates : provincial tables (keep in sync with lib/shipping.js) */}
-      <S title={en ? '🇨🇦 Shipping Rates — Canada (CAD)' : '🇨🇦 Frais de livraison — Canada (CAD)'}>
+      <S title={en ? '🇨🇦 Shipping Rates — Canada (CAD): other items and mixed orders' : '🇨🇦 Frais de livraison — Canada (CAD) : autres articles et commandes mixtes'}>
         <R l={en ? 'Order $150+ CA' : 'Commande 150 $ CA et plus'} v={en ? 'FREE 🎉' : 'GRATUIT 🎉'} />
         <div>
           {[
-            ['Ontario (urbain / urban)','17.00'],
-            ['Québec (urbain / urban)','17.00'],
-            ['Ontario rural','19.99'],
-            ['Québec rural','21.00'],
-            ['AB / MB / SK urbain / urban','20.00'],
-            ['Alberta / Manitoba rural','21.99'],
-            ['Saskatchewan rural','23.00'],
-            ['BC urbain / urban','21.00'],
-            ['BC rural','25.00'],
-            ['NB','19.50'],
-            ['NS / PE / NL','20.99'],
-            ['YT / NT / NU','28.00'],
+            ['Ontario (urbain / urban)','14.00'],
+            ['Québec (urbain / urban)','14.00'],
+            ['Ontario rural','16.99'],
+            ['Québec rural','18.00'],
+            ['AB / MB / SK urbain / urban','17.00'],
+            ['Alberta / Manitoba rural','18.99'],
+            ['Saskatchewan rural','20.00'],
+            ['BC urbain / urban','18.00'],
+            ['BC rural','22.00'],
+            ['NB','16.50'],
+            ['NS / PE / NL','17.99'],
+            ['YT / NT / NU','25.00'],
           ].map(([l,v])=>(<R key={l} l={l} v={'CA$'+v} />))}
         </div>
         <p style={{fontSize:12,color:'#9a9aa8',lineHeight:1.7,marginTop:12}}>
           {en
-            ? 'Rate depends on your province and whether your postal code is rural (second character is 0). Your exact rate is shown at checkout; if no rate applies, CA$24.99.'
-            : "Le tarif dépend de votre province et de la zone rurale ou non (2e caractère du code postal = 0). Le tarif exact s'affiche au paiement ; si aucun tarif ne s'applique, 24,99 $ CA."}
+            ? 'Rate depends on your province and whether your postal code is rural (second character is 0). In a mixed order, die-cast cars and VHS tapes add their per-item amounts below to this rate. Your exact rate is shown at checkout; if no rate applies, CA$24.99.'
+            : "Le tarif dépend de votre province et de la zone rurale ou non (2e caractère du code postal = 0). Dans une commande mixte, les voitures miniatures et les cassettes VHS ajoutent à ce tarif leurs montants par article indiqués plus bas. Le tarif exact s'affiche au paiement ; si aucun tarif ne s'applique, 24,99 $ CA."}
         </p>
+      </S>
+
+      {/* Figurines (Canada) : keep in sync with FIGURINE_TABLE in lib/shipping.js */}
+      <S title={en ? '🦸 Action figures & LEGO — Canada (CAD)' : '🦸 Figurines et LEGO — Canada (CAD)'}>
+        <p style={{fontSize:13,color:'#a0a0ae',lineHeight:1.7,margin:'0 0 12px'}}>
+          {en
+            ? 'Applies when the cart contains only GI Joe, Transformers, WWE, TMNT, McFarlane or LEGO items of 600 g or less (lots, bundles and Jurassic Park items excluded). Price for 1 / 2 / 3 / 4 / 5 or more items.'
+            : "S'applique quand le panier contient seulement des articles GI Joe, Transformers, WWE, TMNT, McFarlane ou LEGO de 600 g ou moins (lots, ensembles groupés et articles Jurassic Park exclus). Prix pour 1 / 2 / 3 / 4 / 5 articles et plus."}
+        </p>
+        {[
+          ['QC / ON (urbain / urban)','21.99 / 25.99 / 32.99 / 39.99 / 59.99'],
+          ['QC / ON rural','24.99 / 30.99 / 38.99 / 46.99 / 69.99'],
+          ['BC / AB / MB / SK (urbain / urban)','25.99 / 31.99 / 39.99 / 47.99 / 68.99'],
+          ['BC / AB / MB / SK rural','28.99 / 35.99 / 43.99 / 52.99 / 74.99'],
+          ['NB','23.99 / 29.99 / 37.99 / 45.99 / 67.99'],
+          ['NS / PE / NL (urbain / urban)','25.99 / 31.99 / 39.99 / 48.99 / 71.99'],
+          ['NS / PE / NL rural','27.99 / 34.99 / 43.99 / 52.99 / 77.99'],
+          ['YT / NT / NU','31.99 / 42.99 / 54.99 / 66.99 / 99.99'],
+        ].map(([l,v])=>(<R key={l} l={l} v={'CA$ '+v} />))}
       </S>
 
       {/* Hot Wheels (Canada) : keep in sync with lib/shipping.js */}
       <S title={en ? '🚗 Hot Wheels, Matchbox & die-cast cars — Canada (CAD)' : '🚗 Hot Wheels, Matchbox et voitures miniatures — Canada (CAD)'}>
         <p style={{fontSize:13,color:'#a0a0ae',lineHeight:1.7,margin:'0 0 12px'}}>
           {en
-            ? 'Single cars (Hot Wheels mainline, Silver Series and Premium, Matchbox, Matchbox Collectors, M2 Machines, Johnny Lightning, Disney Pixar Cars 1:55) ship at a reduced rate: from CA$11.89 for one car (Ontario/Québec urban). Each additional car adds CA$1.25 (mainline), CA$2.75 (Premium, Matchbox Collectors, M2, Johnny Lightning, Disney Pixar Cars). USA: from US$16.99 for the first car, same additions.'
-            : "Les voitures seules (Hot Wheels mainline, Silver Series et Premium, Matchbox, Matchbox Collectors, M2 Machines, Johnny Lightning, Disney Pixar Cars 1:55) ont un tarif réduit : à partir de 11,89 $ CA pour une voiture (Ontario/Québec urbain). Chaque voiture additionnelle ajoute 1,25 $ (mainline), 2,75 $ (Premium, Matchbox Collectors, M2, Johnny Lightning, Disney Pixar Cars). USA : à partir de 16,99 $ US pour la première voiture, mêmes ajouts."}
+            ? 'Single cars (Hot Wheels mainline, Silver Series and Premium, Matchbox, Matchbox Collectors, M2 Machines, Johnny Lightning, Disney Pixar Cars 1:55) ship at a reduced rate: from CA$10.39 for one car (Ontario/Québec urban). Each additional car adds CA$0.49 (mainline) or CA$0.99 (Premium, Matchbox Collectors, M2, Johnny Lightning, Disney Pixar Cars). USA: from CA$16.99 for the first car, then CA$1.99 (mainline) or CA$2.99 (Premium and Cars) per additional car.'
+            : "Les voitures seules (Hot Wheels mainline, Silver Series et Premium, Matchbox, Matchbox Collectors, M2 Machines, Johnny Lightning, Disney Pixar Cars 1:55) ont un tarif réduit : à partir de 10,39 $ CA pour une voiture (Ontario/Québec urbain). Chaque voiture additionnelle ajoute 0,49 $ (mainline) ou 0,99 $ (Premium, Matchbox Collectors, M2, Johnny Lightning, Disney Pixar Cars). USA : à partir de 16,99 $ CA pour la première voiture, puis 1,99 $ (mainline) ou 2,99 $ (Premium et Cars) par voiture additionnelle."}
         </p>
       </S>
 
@@ -75,13 +94,14 @@ export default function LivraisonPage() {
         </p>
       </S>
 
-      {/* USA rates */}
-      <S title={en ? '🇺🇸 Shipping Rates — USA (USD, via USPS)' : '🇺🇸 Frais de livraison — USA (USD, via USPS)'}>
-        <R l={en ? 'Order $110+ US' : 'Commande 110 $ US et plus'} v={en ? 'FREE 🎉' : 'GRATUIT 🎉'} />
-        <R l={en ? 'Under 500g' : 'Moins de 500 g'} v="US$14.99" />
-        <R l={en ? '500g – 1kg' : '500 g à 1 kg'} v="US$19.99" />
-        <R l={en ? '1kg – 2kg' : '1 kg à 2 kg'} v="US$29.99" />
-        <R l={en ? 'Over 2kg' : 'Plus de 2 kg'} v="US$44.99" />
+      {/* USA rates : keep in sync with usCartRate in lib/shipping.js */}
+      <S title={en ? '🇺🇸 Shipping Rates — USA (CAD, via USPS)' : '🇺🇸 Frais de livraison — USA (CAD, via USPS)'}>
+        <R l={en ? 'Free shipping' : 'Livraison gratuite'} v={en ? 'Not available to the USA' : 'Non offerte vers les États-Unis'} />
+        <R l={en ? 'Single die-cast cars only: first car' : 'Voitures miniatures à l’unité seulement : première voiture'} v="CA$16.99" />
+        <R l={en ? 'Each additional car (mainline / Premium and Cars)' : 'Chaque voiture additionnelle (mainline / Premium et Cars)'} v="+ CA$1.99 / 2.99" />
+        <R l={en ? 'Other orders' : 'Autres commandes'} v="CA$29.99" />
+        <R l={en ? 'Each Mattel Brick Shop set' : 'Chaque ensemble Mattel Brick Shop'} v="CA$29.99" />
+        <R l={en ? 'Not shipped to' : 'Aucune livraison vers'} v={en ? 'Puerto Rico, US territories, Hawaii, Alaska, military addresses' : 'Porto Rico, territoires américains, Hawaï, Alaska, adresses militaires'} />
         <div style={{background:'rgba(232,184,32,.06)',border:'1px solid rgba(232,184,32,.15)',borderRadius:8,padding:'12px 16px',marginTop:12,fontSize:13,color:'#a0a0ae',lineHeight:1.7}}>
           {en
             ? '⚠️ US import duties and taxes are the responsibility of the buyer, except for packages 250g or under — in that case, applicable tariffs are prepaid by the seller.'

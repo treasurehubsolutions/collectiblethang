@@ -1,8 +1,9 @@
 export const dynamic = 'force-dynamic'
 import { createClient } from '@supabase/supabase-js'
+import { cleanTitle, feedCondition, fallbackDescription, isPresale, cleanDescription, isKnockoff } from '../../../lib/seo'
+import { usCartRate, FREE_SHIPPING_MIN_CAD } from '../../../lib/shipping'
 
 const SITE_URL = 'https://theshelfcartel.com'
-const DEFAULT_CONDITION = 'new'
 
 let _cache = null
 let _cacheTime = 0
@@ -34,9 +35,10 @@ export async function GET() {
   while (true) {
     const { data, error } = await supabase
       .from('products')
-      .select('id, title, price, category, photos, description, weight')
+      .select('id, title, price, category, condition, photos, description, weight')
       .eq('enabled', true)
       .gt('stock', 0)
+      .order('id')
       .range(from, from + 999)
     if (error || !data || data.length === 0) break
     all = [...all, ...data]
@@ -44,15 +46,16 @@ export async function GET() {
     from += 1000
   }
 
-  // Filtrer produits sans image ni prix
-  const valid = all.filter(p => p.price > 0 && p.photos && p.photos.length > 0 && p.photos[0])
+  // Filtrer produits sans image ni prix, les preventes et les copies non officielles (comme /api/feed)
+  const valid = all.filter(p => p.price > 0 && p.photos && p.photos.length > 0 && p.photos[0] && !isPresale(p) && !isKnockoff(p))
   console.log(`Feed: ${all.length} total enabled, ${valid.length} with photos/price`)
 
   const items = valid.map(p => {
     const isSmall = ['Hot Wheels', 'Hot Wheels Premium', 'Matchbox'].includes(p.category)
 
-    const shipCA = isSmall ? '12.99' : '24.99'
-    const shipUS = isSmall ? '15.99' : '29.99'
+    const free = Number(p.price) >= FREE_SHIPPING_MIN_CAD
+    const shipCA = free ? '0.00' : isSmall ? '12.99' : '24.99'
+    const shipUS = usCartRate([p]).toFixed(2) // USA : jamais gratuit (ordre d'Alex, 2026-12-04)
 
     const additionalImages = (p.photos || []).slice(1, 10)
       .map(url => `<g:additional_image_link>${escapeXml(url)}</g:additional_image_link>`)
@@ -61,17 +64,17 @@ export async function GET() {
     return `
   <item>
     <g:id>${escapeXml(p.id)}</g:id>
-    <title><![CDATA[${p.title}]]></title>
+    <title><![CDATA[${cleanTitle(p.title)}]]></title>
     <link>${SITE_URL}/product/${escapeXml(p.id)}</link>
     <g:price>${p.price.toFixed(2)} CAD</g:price>
     <g:availability>in_stock</g:availability>
-    <g:condition>${DEFAULT_CONDITION}</g:condition>
+    <g:condition>${feedCondition(p)}</g:condition>
     <g:image_link>${escapeXml(p.photos[0])}</g:image_link>
     ${additionalImages}
     <g:product_type><![CDATA[${p.category}]]></g:product_type>
     <g:identifier_exists>no</g:identifier_exists>
     ${p.weight ? `<g:shipping_weight>${(p.weight / 1000).toFixed(3)} kg</g:shipping_weight>` : ''}
-    ${p.description ? `<description><![CDATA[${p.description.slice(0, 5000)}]]></description>` : ''}
+    <description><![CDATA[${String(cleanDescription(p.description) || fallbackDescription(p)).replace(/]]>/g, ']]&gt;').slice(0, 5000)}]]></description>
     <g:shipping>
       <g:country>CA</g:country>
       <g:price>${shipCA} CAD</g:price>

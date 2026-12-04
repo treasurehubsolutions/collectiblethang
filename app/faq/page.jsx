@@ -8,7 +8,7 @@ const FAQ = [
   },
   {
     q: ['How much is shipping?', 'Combien coûte la livraison ?'],
-    a: ['Shipping is free on orders of CA$150+ (Canada) or US$110+ (USA). Below that, rates depend on weight and start at CA$12.99 (Canada) or US$14.99 (USA). See the Shipping page for the full table.', 'La livraison est gratuite dès 150 $ CA (Canada) ou 110 $ US (États-Unis). Sous ce seuil, les frais dépendent du poids et commencent à 12,99 $ CA (Canada) ou 14,99 $ US (États-Unis). Voir la page Livraison pour le tableau complet.'],
+    a: ['Shipping within Canada is free on orders of CA$150+ (free shipping does not apply to the USA). Otherwise, rates depend on the type of item and the destination: in Canada, from CA$10.39 for a single die-cast car, CA$11.99 for a VHS tape, CA$14.00 for most other items and CA$21.99 for action figures and LEGO; to the USA, from CA$16.99 for a die-cast car and CA$29.99 for most other orders and Mattel Brick Shop sets. We do not ship to Puerto Rico, US territories, Hawaii, Alaska or military addresses. See the Shipping page for details.', 'La livraison est gratuite au Canada dès 150 $ CA (pas de livraison gratuite vers les États-Unis). Autrement, les frais dépendent du type d’article et de la destination : au Canada, à partir de 10,39 $ CA pour une voiture miniature, 11,99 $ pour une cassette VHS, 14,00 $ pour la plupart des autres articles et 21,99 $ pour les figurines et LEGO ; vers les États-Unis, à partir de 16,99 $ CA pour une voiture miniature et 29,99 $ CA pour la plupart des autres commandes et les ensembles Mattel Brick Shop. Nous n’expédions pas à Porto Rico, dans les territoires américains, à Hawaï, en Alaska ni aux adresses militaires. Voir la page Livraison pour les détails.'],
   },
   {
     q: ['Do you ship to the United States?', 'Livrez-vous aux États-Unis ?'],
@@ -44,7 +44,7 @@ const FAQ = [
   },
   {
     q: ['Can I order several items at once?', 'Puis-je commander plusieurs articles à la fois ?'],
-    a: ['Yes. Add everything to your cart and check out once. Combining items can also help you reach the free shipping threshold (CA$150+ in Canada, US$110+ in the USA).', 'Oui. Ajoutez tout à votre panier et payez en une seule fois. Regrouper vos articles peut aussi vous aider à atteindre le seuil de livraison gratuite (150 $ CA et plus au Canada, 110 $ US et plus aux États-Unis).'],
+    a: ['Yes. Add everything to your cart and check out once. Combining items can also help you reach the free shipping threshold (CA$150+, in Canada only).', 'Oui. Ajoutez tout à votre panier et payez en une seule fois. Regrouper vos articles peut aussi vous aider à atteindre le seuil de livraison gratuite (150 $ CA et plus, au Canada seulement).'],
   },
   {
     q: ['Where can I read your policies?', 'Où lire vos politiques ?'],
