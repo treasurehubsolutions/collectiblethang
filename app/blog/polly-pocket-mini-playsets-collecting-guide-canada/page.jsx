@@ -6,13 +6,17 @@ const DESC = "How to buy and collect Polly Pocket compacts and playsets in Canad
 const SEO_TITLE = "Polly Pocket Collecting Guide"
 const SEO_DESC = "Collecting Polly Pocket sets in Canada: choose an era, check completeness and hinges, spot copies and compare sold prices."
 const SLUG = 'polly-pocket-mini-playsets-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/UZsAAeSwqaJpzlU4/s-l1600.jpg"
+const ALT1 = "New Polly Pocket Double Play Space Compact 2 In 1 Compact With 15+ Accessories"
+const IMG2 = "https://i.ebayimg.com/images/g/SWUAAeSwJzFrA06E/s-l1600.jpg"
+const ALT2 = "2006 McDonald's Polly Pocket Doll Happy Meal Toy Plastic Blonde Orange Pants"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 725, height: 1220, alt: ALT1 }, { url: IMG2, width: 1600, height: 1600, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,6 +57,7 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Compacts, dolls and tiny accessories: here is how to choose an era, check completeness and hinges, avoid unofficial copies and compare real sold prices before you buy Polly Pocket sets in Canada.</p>
+      <img src={IMG1} alt={ALT1} width={725} height={1220} loading="eager" style={fig} />
       {sections.map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -60,11 +65,14 @@ export default function Article() {
           {s.list && <ul style={{ ...p, paddingLeft: 22 }}>{s.list.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={1600} height={1600} loading="lazy" style={fig} />
       <h2 style={h2}>Shop Collectibles in Canada</h2>
       <p style={p}>Browse our current <Link href="/shop" style={{ color: '#e8b820' }}>toys and collectibles</Link>, with honest condition and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: choose one set or era, check that every piece is there, and buy from a seller who shows real photos.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-<ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/barbie-doll-collecting-guide-canada" style={{ color: '#e8b820' }}>Barbie Doll Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/retro-80s-90s-nostalgia-toys-collecting-guide-canada" style={{ color: '#e8b820' }}>Retro 80s and 90s Nostalgia Toys Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/mystery-blind-box-collectibles-buying-guide-canada" style={{ color: '#e8b820' }}>Mystery Blind Box Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={{ color: '#e8b820' }}>Collectible Condition Terms Explained</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={{ color: '#e8b820' }}>How to Spot Fake and Bootleg Collectibles</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={{ color: '#e8b820' }}>How to Check a Collectible Value With Sold Listings</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>Die-Cast and Funko Storage and Display Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={{ color: '#e8b820' }}>Keep Collectibles in the Box or Open Them?</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/what-to-check-when-your-collectible-arrives-canada" style={{ color: '#e8b820' }}>What to Check When Your Collectible Arrives</Link></li></ul></nav>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/monster-high-bratz-fashion-dolls-collecting-guide-canada" style={a}>Monster High and Bratz Dolls in Canada: A Fashion Doll Collector Buying Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/calico-critters-playmobil-collecting-guide-canada" style={a}>Calico Critters and Playmobil Collecting Guide for Canadian Collectors</Link></li>
+<ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/hello-kitty-sanrio-collectibles-guide-canada" style={{ color: '#e8b820' }}>Hello Kitty and Sanrio Collectibles in Canada: A Buyer&apos;s Guide to Plush, Figures and Blind Boxes</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/care-bears-plush-collectibles-collecting-guide-canada" style={{ color: '#e8b820' }}>Care Bears Collectibles in Canada: A Plush and Figure Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/barbie-doll-collecting-guide-canada" style={{ color: '#e8b820' }}>Barbie Doll Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/retro-80s-90s-nostalgia-toys-collecting-guide-canada" style={{ color: '#e8b820' }}>Retro 80s and 90s Nostalgia Toys Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/mystery-blind-box-collectibles-buying-guide-canada" style={{ color: '#e8b820' }}>Mystery Blind Box Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={{ color: '#e8b820' }}>Collectible Condition Terms Explained</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={{ color: '#e8b820' }}>How to Spot Fake and Bootleg Collectibles</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={{ color: '#e8b820' }}>How to Check a Collectible Value With Sold Listings</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>Die-Cast and Funko Storage and Display Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={{ color: '#e8b820' }}>Keep Collectibles in the Box or Open Them?</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/what-to-check-when-your-collectible-arrives-canada" style={{ color: '#e8b820' }}>What to Check When Your Collectible Arrives</Link></li></ul></nav>
     </article>
   )
 }

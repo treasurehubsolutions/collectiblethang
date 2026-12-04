@@ -3,16 +3,20 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = "Masters of the Universe and He-Man Collecting Guide for Canadian Collectors"
 const DESC = "A practical guide to buying Masters of the Universe and He-Man figures in Canada: vintage or modern, completeness, accessories, condition, reproductions, sold prices, storage and shipping."
-const SEO_TITLE = "Masters of the Universe and He-Man Guide for Canada"
+const SEO_TITLE = "Masters of the Universe He-Man Guide"
 const SEO_DESC = "Buy Masters of the Universe and He-Man figures in Canada: vintage or modern, accessories, condition, fakes, sold prices and storage."
 const SLUG = "masters-of-the-universe-he-man-collecting-guide-canada"
+const IMG1 = "https://i.ebayimg.com/images/g/sh8AAeSwyw1rBfIw/s-l1600.jpg"
+const ALT1 = "MOTU Masters of The Universe Vintage Collection WUN-DAR Savage He-Man Figure NIB"
+const IMG2 = "https://i.ebayimg.com/images/g/1mwAAeSwL~lq-64t/s-l1600.jpg"
+const ALT2 = "Masters of the Universe Battle Cat Tiger Toy 11\" W/ 5 Roar Sounds Fit 5.5 Figure"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 675, height: 829, alt: ALT1 }, { url: IMG2, width: 704, height: 665, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,12 +57,14 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Masters of the Universe figures are a favourite for nostalgic and modern collectors alike. This guide covers vintage or modern, completeness, condition, reproductions, sold prices and storage so you can buy with confidence in Canada.</p>
+      <img src={IMG1} alt={ALT1} width={675} height={829} loading="eager" style={fig} />
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={704} height={665} loading="lazy" style={fig} />
       {sections.slice(6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>

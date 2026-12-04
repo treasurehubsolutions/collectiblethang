@@ -3,16 +3,20 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Calico Critters and Playmobil Collecting Guide for Canadian Collectors'
 const DESC = 'A practical guide to collecting Calico Critters and Playmobil in Canada: complete sets, missing pieces, boxes, condition checks, fakes, storage and shipping tips.'
-const SEO_TITLE = "Calico Critters and Playmobil Collecting Guide"
+const SEO_TITLE = 'Calico Critters and Playmobil Guide'
 const SEO_DESC = "Collect Calico Critters and Playmobil in Canada: complete sets, missing pieces, boxes, condition checks, storage and what to check before you buy."
 const SLUG = 'calico-critters-playmobil-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/uOAAAeSwBBdqtuvG/s-l1600.jpg"
+const ALT1 = "PLAYMOBIL x Mercedes-Benz 300 SL 72238 Buildable Iconic Car Building Toy Set"
+const IMG2 = "https://i.ebayimg.com/images/g/QkMAAeSwjllq8PJr/s-l1600.jpg"
+const ALT2 = "Vintage Playmobil 3780 Geobra 1978 City Service Garbage Truck Set Retro Toy"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 738, height: 828, alt: ALT1 }, { url: IMG2, width: 1277, height: 1177, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,12 +57,14 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Calico Critters and Playmobil are a friendly, affordable corner of the hobby. This guide covers complete sets, missing pieces, boxes, condition, fakes and storage so you can build a collection in Canada with confidence.</p>
+      <img src={IMG1} alt={ALT1} width={738} height={828} loading="eager" style={fig} />
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={1277} height={1177} loading="lazy" style={fig} />
       {sections.slice(6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -69,7 +75,7 @@ export default function Article() {
       <p style={p}>Browse toys and collectibles at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: write down the exact set names or numbers you want, set a maximum delivered price and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/care-bears-plush-collectibles-collecting-guide-canada" style={{ color: '#e8b820' }}>Care Bears Collectibles in Canada: A Plush and Figure Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/polly-pocket-mini-playsets-collecting-guide-canada" style={{ color: '#e8b820' }}>Polly Pocket and Mini Playsets Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/little-people-collector-sets-guide-canada" style={a}>Little People Collector Sets Guide for Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={a}>Keep Collectibles in the Box or Open Them?</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={a}>Collectible Condition Terms Explained</Link></li>

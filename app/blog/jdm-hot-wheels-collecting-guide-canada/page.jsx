@@ -71,6 +71,7 @@ export default function Article() {
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one Japanese brand, write down the exact casting name and compare recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
 <ul style={{ ...p, paddingLeft: 22 }}>
+<li style={{ marginBottom: 6 }}><Link href="/blog/mattel-brick-shop-hot-wheels-building-sets-guide-canada" style={lnk}>Mattel Brick Shop Hot Wheels: Which Building Set Belongs on Your Shelf?</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-premium-vs-mainline" style={lnk}>Hot Wheels Premium vs Mainline</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-car-culture-series-a-collectionner" style={lnk}>Hot Wheels Car Culture Series</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/guide-debuter-collection-hot-wheels" style={lnk}>How to Start a Hot Wheels Collection</Link></li>
@@ -79,6 +80,7 @@ export default function Article() {
 <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={lnk}>How to Check a Collectible Value With Sold Listings</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={lnk}>Keep Collectibles in the Box or Open Them?</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={lnk}>Die-Cast and Funko Storage and Display Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-rlc-elite-64-collecting-guide-canada" style={a}>Hot Wheels RLC and Elite 64 Collecting Guide for Canadian Collectors</Link></li>
 </ul></nav>
     </article>
   )

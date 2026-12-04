@@ -81,7 +81,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={a}>How to Spot Fake and Bootleg Collectibles</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={a}>How to Check a Collectible's Value With Sold Listings</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={a}>Keep Collectibles in the Box or Open Them?</Link></li>
-      </ul></nav>
+      <li style={{ marginBottom: 6 }}><Link href="/blog/trading-cards-raw-vs-graded-buying-guide-canada" style={a}>Trading Cards in Canada: Raw vs Graded</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/pokemon-figures-plush-collecting-guide-canada" style={a}>Pokemon Figures and Plush in Canada: A Collector's Guide</Link></li></ul></nav>
     </article>
   )
 }

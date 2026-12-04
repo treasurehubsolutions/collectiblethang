@@ -32,6 +32,8 @@ const sections = [
   { h: '6. Loose dinosaurs versus boxed sets', p: ['Loose dinosaurs are fun to pose and display, but check that the moving parts still work and that no accessory is missing. Boxed and sealed items keep more appeal for many collectors, as long as the box has no crushed corners or fading. Decide which you prefer before you buy so your shelf looks consistent.'] },
   { h: '7. Store and display your collection', p: ['Keep sun away from boxes and plastic, and avoid damp rooms that can warp cardboard. Large dinosaurs need a stable shelf, while small figures and diecast cars look good in a display case. If a figure has batteries for sounds or lights, take them out for long storage so they cannot leak.'] },
   { h: '8. Build a wish list and track what you own', p: ['Note the lines, dinosaurs and vehicles you want, and keep a simple list of what you already own. It avoids duplicates and helps you spot a good deal on a piece you have been looking for.'] },
+  { h: '9. Check sold prices, not asking prices', p: ['Jurassic Park pieces tied to the original 1993 film, and newer figures from Jurassic World Rebirth (2025), can draw high asking prices around the holidays. What a seller asks is not what an item is worth: look at recently sold listings for the same item and the same condition before you pay. Our guide on checking collectible value with sold listings shows you how, step by step.'] },
+  { h: '10. Watch for fakes and knock-off dinosaurs', p: ['Big-name dinosaurs are often copied. Blurry box printing, missing Mattel or Universal logos, odd colours, very light plastic and a price far below everyone else are warning signs. Always ask for real photos of the actual item, front and back. Our guide to spotting fake and bootleg collectibles lists the main red flags.'] },
 ]
 
 export default function Article() {
@@ -42,7 +44,7 @@ export default function Article() {
     description: DESC,
     image: [IMG1, IMG2],
     datePublished: '2026-11-11',
-    dateModified: '2026-11-12',
+    dateModified: '2026-12-03',
     mainEntityOfPage: `${BASE}/blog/${SLUG}`,
     author: { '@type': 'Organization', name: 'The Shelf Cartel', url: BASE },
     publisher: { '@type': 'Organization', name: 'The Shelf Cartel', url: BASE },
@@ -56,12 +58,12 @@ export default function Article() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog` }, { '@type': 'ListItem', position: 3, name: TITLE, item: `${BASE}/blog/${SLUG}` }] }) }} />
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
-      <p style={p}>Dinosaurs never go out of style. Whether you grew up with the first film or you collect the newer Jurassic World lines, here are five quick tips to buy smart and build a shelf worth showing off.</p>
+      <p style={p}>Dinosaurs never go out of style. Whether you grew up with the first film or you collect the newer Jurassic World lines, these tips will help you choose a lane, check what you buy, avoid fakes and pay a fair price for your next dinosaur or Jurassic vehicle.</p>
       <figure style={{ margin: '20px 0', textAlign: 'center' }}>
         <img src={IMG1} alt={ALT1} width={1600} height={1600} loading="eager" style={fig} />
         <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>A Hot Wheels Premium Jurassic Park Jeep from our shop: check the card and the paint.</figcaption>
       </figure>
-      {sections.map(s => (
+      {sections.slice(0, 3).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
@@ -72,11 +74,18 @@ export default function Article() {
         <img src={IMG2} alt={ALT2} width={1600} height={1600} loading="lazy" style={fig} />
         <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>A Jurassic World Danger Pack: confirm the contents and the features listed on the box.</figcaption>
       </figure>
+      {sections.slice(3).map(s => (
+        <section key={s.h}>
+          <h2 style={h2}>{s.h}</h2>
+          {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
+          {s.list && <ul style={{ ...p, paddingLeft: 22 }}>{s.list.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>}
+        </section>
+      ))}
       <h2 style={h2}>Shop Jurassic Park and Jurassic World in Canada</h2>
-      <p style={p}>Browse our current <Link href="/shop?category=Jurassic%20Park%20%2F%20World" style={{ color: '#e8b820' }}>Jurassic Park / World</Link> selection, with honest condition and shipping across Canada and the USA. New items arrive every week.</p>
+      <p style={p}>Browse our current <Link href="/shop?category=Jurassic%20Park%20%2F%20World" style={{ color: '#e8b820' }}>Jurassic Park / World</Link> selection, plus <Link href="/shop?category=Hot%20Wheels%20Premium" style={{ color: '#e8b820' }}>Hot Wheels Premium</Link> and the whole <Link href="/shop" style={{ color: '#e8b820' }}>shop</Link>, with real photos, honest condition notes and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one lane, check the size and the packaging, and buy from a seller who shows real photos.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-premium-vs-mainline" style={{ color: '#e8b820' }}>Hot Wheels Premium vs Mainline</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={{ color: '#e8b820' }}>Holiday Gift Guide for Collectors in Canada</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/transformers-dc-multiverse-collecting-guide-canada" style={{ color: '#e8b820' }}>Transformers and DC Multiverse Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/matchbox-collecting-guide-vintage-collectors" style={{ color: '#e8b820' }}>Matchbox Collecting Guide for Vintage Collectors</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/buying-collectibles-on-ebay-canada-checklist" style={{ color: '#e8b820' }}>Buying Collectibles on eBay Canada: An 8-Step Buyer's Checklist</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>How to Store and Display Die-Cast Cars and Funko Pop Figures</Link></li></ul></nav>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={{ color: '#e8b820' }}>How to Check What a Collectible Is Really Worth</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={{ color: '#e8b820' }}>How to Spot Fake and Bootleg Collectibles</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-premium-vs-mainline" style={{ color: '#e8b820' }}>Hot Wheels Premium vs Mainline</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={{ color: '#e8b820' }}>Holiday Gift Guide for Collectors in Canada</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/transformers-dc-multiverse-collecting-guide-canada" style={{ color: '#e8b820' }}>Transformers and DC Multiverse Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/matchbox-collecting-guide-vintage-collectors" style={{ color: '#e8b820' }}>Matchbox Collecting Guide for Vintage Collectors</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/buying-collectibles-on-ebay-canada-checklist" style={{ color: '#e8b820' }}>Buying Collectibles on eBay Canada: An 8-Step Buyer's Checklist</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>How to Store and Display Die-Cast Cars and Funko Pop Figures</Link></li></ul></nav>
     </article>
   )
 }

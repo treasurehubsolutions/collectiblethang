@@ -3,7 +3,7 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Hot Wheels RLC and Elite 64 Collecting Guide for Canadian Collectors'
 const DESC = 'A practical guide to higher-end Hot Wheels in Canada: RLC and Elite 64 style releases, packaging, condition, fakes, sold prices, storage and shipping tips.'
-const SEO_TITLE = "Hot Wheels RLC and Elite 64 Guide for Canada"
+const SEO_TITLE = 'Hot Wheels RLC and Elite 64 Guide'
 const SEO_DESC = "Collect premium Hot Wheels in Canada: RLC and Elite 64 style releases, packaging, condition, fakes, storage and what to check before you buy."
 const SLUG = 'hot-wheels-rlc-elite-64-collecting-guide-canada'
 
@@ -11,8 +11,8 @@ export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA', images: [{ url: `${BASE}/logo.jpg`, alt: 'The Shelf Cartel logo' }] },
+  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC, images: [`${BASE}/logo.jpg`] },
 }
 
 const sections = [

@@ -78,6 +78,8 @@ export default function Article() {
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one focus, check the seal and completeness, and buy from a seller who shows real photos.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
       <ul style={{ ...p, paddingLeft: 22 }}>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/lego-technic-sets-collecting-guide-canada" style={{ color: '#e8b820' }}>LEGO Technic Sets Collecting Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/lego-star-wars-sets-collecting-guide-canada" style={{ color: '#e8b820' }}>LEGO Star Wars Sets Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={{ color: '#e8b820' }}>LEGO Buying Guide for Collectors</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-premium-vs-mainline" style={{ color: '#e8b820' }}>Hot Wheels Premium vs Mainline</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/video-game-collectibles-guide-canada" style={{ color: '#e8b820' }}>Video Game Collectibles Guide for Canada</Link></li>

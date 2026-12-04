@@ -76,7 +76,7 @@ export default function Article() {
       <p style={p}>On a tight budget? See our guide to <Link href="/blog/collectors-stocking-stuffers-under-20-canada" style={a}>collector stocking stuffers under $20</Link> for small Hot Wheels and die-cast gift ideas.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one theme per person, check the condition in the photos and order a few weeks before the holidays.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/boxing-day-collectibles-collectors-guide-canada" style={{ color: '#e8b820' }}>Boxing Day 2026 for Collectors in Canada: A Smart Shopping Plan</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-stocking-stuffers-under-20-canada" style={a}>Collector Stocking Stuffers Under $20 in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/black-friday-collectibles-guide-canada" style={a}>Black Friday 2026 for Collectors in Canada: How to Shop Smart</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/ou-acheter-funko-pop-rares-canada" style={a}>Where to Buy Rare Funko Pop Figures in Canada</Link></li>
@@ -91,7 +91,8 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/vhs-tapes-collecting-guide-canada" style={a}>VHS Tapes and DVDs Collecting Guide</Link></li>
       <li style={{ marginBottom: 6 }}><Link href="/blog/beyblade-x-collecting-guide-canada" style={a}>Beyblade X Collecting Guide for Canadian Collectors</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/little-people-collector-sets-guide-canada" style={a}>Little People Collector Sets Guide for Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={a}>LEGO Buying Guide for Collectors: Sets, Condition and Smart Deals</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/order-collectibles-early-holiday-shipping-canada-guide" style={a}>Order Collectibles Early for the Holidays: Shipping Guide for Canada</Link></li>
-      </ul></nav>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/disney-collectibles-collecting-guide-canada" style={a}>Disney Collectibles in Canada: A Collector's Guide to Figures, Plush, Pins and Die-Cast</Link></li>
+      <li style={{ marginBottom: 6 }}><Link href="/blog/advent-calendars-for-collectors-buying-guide-canada" style={a}>Advent Calendars for Collectors in Canada: A Buyer's Guide</Link></li></ul></nav>
     </article>
   )
 }

@@ -101,6 +101,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/buying-collectibles-on-ebay-canada-checklist" style={a}>Buying Collectibles on eBay Canada: An 8-Step Checklist</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-formula-1-collecting-guide-canada" style={a}>Hot Wheels Formula 1 Collecting Guide for Canadian Fans</Link></li>
       <li style={{ marginBottom: 6 }}><Link href="/blog/beyblade-x-collecting-guide-canada" style={a}>Beyblade X Collecting Guide for Canadian Collectors</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/order-collectibles-early-holiday-shipping-canada-guide" style={a}>Order Collectibles Early for the Holidays: Shipping Guide for Canada</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/alaskan-de-icer-windshield-winter-guide-canada" style={a}>Best Windshield De-Icer Spray in Canada: Alaskan Multi-Purpose De-Icer 3-Pack (Dégivrant Polyvalent) Winter Guide</Link></li>
       </ul></nav>
     </article>
   )

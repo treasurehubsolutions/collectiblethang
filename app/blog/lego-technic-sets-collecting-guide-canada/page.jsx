@@ -3,7 +3,7 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Lego Technic Sets: A Buying and Collecting Guide for Canadian Builders'
 const DESC = 'How to buy and collect Lego Technic sets in Canada: sealed or built, checking parts and instructions, avoiding fakes, storing and displaying models and comparing prices with sold listings.'
-const SEO_TITLE = 'Lego Technic Buying Guide for Canadian Builders'
+const SEO_TITLE = 'Lego Technic Buying Guide for Builders'
 const SEO_DESC = 'Buy Lego Technic sets in Canada with confidence: sealed vs built, parts and instructions checks, fakes, storage, display and price tips.'
 const SLUG = 'lego-technic-sets-collecting-guide-canada'
 const IMG2 = 'https://i.ebayimg.com/images/g/~FQAAeSwiXpo0DVC/s-l1600.jpg'
@@ -83,7 +83,7 @@ export default function Article() {
       <p style={p}>Browse <Link href="/shop?category=Hot%20Wheels" style={a}>Hot Wheels</Link>, <Link href="/shop?category=Funko%20Pop" style={a}>Funko Pop</Link> and <Link href="/shop?category=Action%20Figures" style={a}>action figures</Link> at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: choose one Technic vehicle or theme and write down the three checks that matter most before you buy it.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/gundam-gunpla-model-kits-collecting-guide-canada" style={{ color: '#e8b820' }}>Gundam and Gunpla Model Kits Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={a}>Keep Collectibles in the Box or Open Them?</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={a}>Collectible Condition Terms Explained</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={a}>How to Spot Fake and Bootleg Collectibles</Link></li>
@@ -92,6 +92,8 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={a}>Lego Buying Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/clean-loose-action-figures-diecast-cars-safely-guide-canada" style={a}>How to Clean Loose Action Figures and Die-Cast Cars Safely</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/catalogue-and-insure-your-collection-canada-guide" style={a}>How to Catalogue and Insure Your Collection</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/lego-star-wars-sets-collecting-guide-canada" style={a}>LEGO Star Wars Sets in Canada: A Collector Buying Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/minecraft-collectibles-guide-canada" style={a}>Minecraft Collectibles in Canada: A Buyer&apos;s Guide to Movie Figures, Hot Wheels and LEGO Sets</Link></li>
       </ul></nav>
     </article>
   )

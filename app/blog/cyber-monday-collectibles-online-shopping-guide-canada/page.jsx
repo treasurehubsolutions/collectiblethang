@@ -90,6 +90,7 @@ export default function Article() {
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: write your list, set a maximum delivered price per item and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
       <ul style={{ ...p, paddingLeft: 22 }}>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/alaskan-de-icer-windshield-winter-guide-canada" style={a}>Best Windshield De-Icer Spray in Canada: Alaskan Multi-Purpose De-Icer 3-Pack (Dégivrant Polyvalent) Winter Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/black-friday-collectibles-guide-canada" style={a}>Black Friday 2026 for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/boxing-day-collectibles-collectors-guide-canada" style={a}>Boxing Day 2026 for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={a}>How to Spot Fake and Bootleg Collectibles</Link></li>

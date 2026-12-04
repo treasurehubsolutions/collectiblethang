@@ -4,15 +4,19 @@ const BASE = 'https://theshelfcartel.com'
 const TITLE = "Anime Figures Collecting Guide for Canadian Collectors"
 const DESC = "A practical guide to buying anime figures in Canada: prize, scale and action figures, official packaging, bootleg warning signs, condition, sold prices, storage and shipping."
 const SEO_TITLE = "Anime Figures Collecting Guide for Canada"
-const SEO_DESC = "Buy anime figures in Canada: figure types, official packaging, bootlegs, condition, sold prices and storage."
+const SEO_DESC = "Buy anime figures in Canada: scale and prize figure types, official packaging marks, bootlegs, condition, sold prices and safe storage."
 const SLUG = "anime-figures-collecting-guide-canada"
+const IMG1 = "https://i.ebayimg.com/images/g/~1UAAeSwWOBqjfEC/s-l1600.jpg"
+const ALT1 = "Banpresto Dragon Ball Super Broly Son Goku 20th Film Limited Edition Figure"
+const IMG2 = "https://i.ebayimg.com/images/g/3u4AAeSw8EhpXINF/s-l1600.jpg"
+const ALT2 = "Bandai Kuroko's Basketball Figuarts ZERO Taiga Kagami Figure Loose"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 1200, height: 1600, alt: ALT1 }, { url: IMG2, width: 1200, height: 1600, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,12 +57,14 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Anime figures are a popular way to display favourite characters. This guide covers figure types, packaging, bootlegs, condition, sold prices and storage so you can buy with confidence in Canada.</p>
+      <img src={IMG1} alt={ALT1} width={1200} height={1600} loading="eager" style={fig} />
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={1200} height={1600} loading="lazy" style={fig} />
       {sections.slice(6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>

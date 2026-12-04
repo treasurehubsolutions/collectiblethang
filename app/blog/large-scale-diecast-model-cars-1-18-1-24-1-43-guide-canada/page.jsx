@@ -7,16 +7,18 @@ const SEO_TITLE = 'Large-Scale Die-Cast Car Guide for Canada'
 const SEO_DESC = 'Understand 1:18, 1:24 and 1:43 scales, check boxes, paint and parts, and compare prices before buying model cars in Canada.'
 const SLUG = 'large-scale-diecast-model-cars-1-18-1-24-1-43-guide-canada'
 const IMG2 = 'https://i.ebayimg.com/images/g/~FQAAeSwiXpo0DVC/s-l1600.jpg'
-const IMG3 = 'https://i.ebayimg.com/images/g/afAAAeSwxgFoB~U8/s-l1600.jpg'
+const IMG3 = 'https://i.ebayimg.com/images/g/N~8AAeSwMzhq06t4/s-l1600.jpg'
+const IMG4 = 'https://i.ebayimg.com/images/g/u8YAAeSwSA5q06t3/s-l1600.jpg'
 const ALT2 = 'Hot Wheels 1998 Subaru Impreza 22B-STi in white from The 90s series, photographed by The Shelf Cartel'
-const ALT3 = 'NECA TMNT The Last Ronin Lost Years Nightwatcher Donatello action figure, photographed by The Shelf Cartel'
+const ALT3 = 'Maisto 1:18 scale die-cast 1970 Ford Mustang Mach 1 in orange, side view on its display base, photographed by The Shelf Cartel'
+const ALT4 = 'Angled view of a Maisto 1:18 scale orange 1970 Ford Mustang Mach 1 die-cast model on its base, photographed by The Shelf Cartel'
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
   openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA',
-    images: [{ url: IMG3, width: 1600, height: 1600, alt: ALT3 }] },
+    images: [{ url: IMG3, width: 1600, height: 1200, alt: ALT3 }] },
   twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC, images: [IMG3] },
 }
 
@@ -41,9 +43,9 @@ export default function Article() {
     '@type': 'Article',
     headline: TITLE,
     description: DESC,
-    image: [IMG3],
+    image: [IMG3, IMG4],
     datePublished: '2026-11-22',
-    dateModified: '2026-11-22',
+    dateModified: '2026-11-28',
     mainEntityOfPage: `${BASE}/blog/${SLUG}`,
     author: { '@type': 'Organization', name: 'The Shelf Cartel', url: BASE },
     publisher: { '@type': 'Organization', name: 'The Shelf Cartel', url: BASE },
@@ -60,8 +62,8 @@ export default function Article() {
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Large-scale die-cast model cars come in sizes such as 1:18, 1:24 and 1:43. This guide helps Canadian collectors understand scale, check boxes, paint and moving parts, avoid fakes, compare prices fairly and display models safely.</p>
       <figure style={{ margin: '20px 0', textAlign: 'center' }}>
-        <img src={IMG3} alt={ALT3} width={1600} height={1600} loading="eager" style={fig} />
-        <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>A collectible from our shop: check packaging and condition before you buy.</figcaption>
+        <img src={IMG3} alt={ALT3} width={1600} height={1200} loading="eager" style={{ ...fig, aspectRatio: '4 / 3' }} />
+        <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>A 1:18 model from our shop: the large size makes paint, trim and wheels easy to inspect.</figcaption>
       </figure>
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
@@ -69,6 +71,10 @@ export default function Article() {
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <figure style={{ margin: '20px 0', textAlign: 'center' }}>
+        <img src={IMG4} alt={ALT4} width={1600} height={1200} loading="lazy" style={{ ...fig, aspectRatio: '4 / 3' }} />
+        <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>Ask for an angled view as well: it shows the hood, roof and front corners.</figcaption>
+      </figure>
       {sections.slice(6, 12).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -77,13 +83,16 @@ export default function Article() {
       ))}
       <figure style={{ margin: '20px 0', textAlign: 'center' }}>
         <img src={IMG2} alt={ALT2} width={1600} height={1600} loading="lazy" style={fig} />
-        <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>A die-cast car from our shop: check paint and small parts before you buy.</figcaption>
+        <figcaption style={{ color: '#a0a0ae', fontSize: 13, marginTop: 6 }}>For comparison, a small Hot Wheels car from our shop: the same checks apply at a much smaller size.</figcaption>
       </figure>
+      <h2 style={h2}>Prefer to build your large-scale car?</h2>
+      <p style={p}>Brick-built sets are another way to get a big display car. Mattel Brick Shop vehicles come in several sizes, including series at about 1:16 and 1:12 scale. These are building sets rather than finished die-cast models, so check the piece count and contents. Our <Link href="/blog/mattel-brick-shop-hot-wheels-building-sets-guide-canada" style={a}>Mattel Brick Shop Hot Wheels guide</Link> explains the differences.</p>
       <h2 style={h2}>Shop collectibles in Canada</h2>
-      <p style={p}>Browse <Link href="/shop?category=Hot%20Wheels" style={a}>Hot Wheels</Link>, <Link href="/shop?category=Funko%20Pop" style={a}>Funko Pop</Link> and <Link href="/shop?category=Action%20Figures" style={a}>action figures</Link> at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
+      <p style={p}>Browse <Link href="/shop?category=Diecast%20%26%20Scale%20Models" style={a}>die-cast and scale models</Link>, <Link href="/shop?category=Hot%20Wheels" style={a}>Hot Wheels</Link>, <Link href="/shop?category=Funko%20Pop" style={a}>Funko Pop</Link> and <Link href="/shop?category=Action%20Figures" style={a}>action figures</Link> at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one scale for your shelf and write down the three checks that matter most before you buy your next model.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/gundam-gunpla-model-kits-collecting-guide-canada" style={{ color: '#e8b820' }}>Gundam and Gunpla Model Kits Collecting Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/mattel-brick-shop-hot-wheels-building-sets-guide-canada" style={a}>Mattel Brick Shop Hot Wheels Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={a}>Keep Collectibles in the Box or Open Them?</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={a}>Collectible Condition Terms Explained</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={a}>How to Spot Fake and Bootleg Collectibles</Link></li>
@@ -92,7 +101,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/disney-pixar-cars-diecast-collecting-guide-canada" style={a}>Disney Pixar Cars Die-Cast Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/clean-loose-action-figures-diecast-cars-safely-guide-canada" style={a}>How to Clean Loose Action Figures and Die-Cast Cars Safely</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/catalogue-and-insure-your-collection-canada-guide" style={a}>How to Catalogue and Insure Your Collection</Link></li>
-      </ul></nav>
+      <li style={{ marginBottom: 6 }}><Link href="/blog/model-trains-ho-n-scale-collecting-guide-canada" style={a}>Model Trains in Canada: An HO and N Scale Collector Buying Guide</Link></li></ul></nav>
     </article>
   )
 }

@@ -3,7 +3,7 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Mystery Boxes and Blind Bags: How Collectors in Canada Can Buy Smart'
 const DESC = 'Blind boxes, mystery minis and chase figures are driving the collectibles boom. Learn how to read odds, spot sealed-box tricks, compare sold prices and decide between a blind pull and buying the exact piece you want.'
-const SEO_TITLE = 'Mystery Boxes and Blind Bags: Buy Smart in Canada'
+const SEO_TITLE = 'Mystery Boxes and Blind Bags: Buy Smart'
 const SEO_DESC = 'Blind box and mystery collectible tips for Canada: read the odds, check the seal, compare sold prices and buy the exact piece when it makes sense.'
 const SLUG = 'mystery-blind-box-collectibles-buying-guide-canada'
 const IMG1 = 'https://i.ebayimg.com/images/g/RAsAAeSwWIxqje3T/s-l1600.jpg'
@@ -95,7 +95,7 @@ export default function Article() {
       <p style={p}>Prefer to know exactly what you get? Browse <Link href="/shop?category=Funko%20Pop" style={a}>Funko Pop</Link>, <Link href="/shop?category=Hot%20Wheels" style={a}>Hot Wheels</Link>, <Link href="/shop?category=Star%20Wars" style={a}>Star Wars</Link> and <Link href="/shop?category=Marvel" style={a}>Marvel</Link> at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: decide whether you want the surprise or the exact piece, set a budget and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/harry-potter-collectibles-collecting-guide-canada" style={{ color: '#e8b820' }}>Harry Potter Collectibles Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/anime-figures-collecting-guide-canada" style={{ color: '#e8b820' }}>Anime Figures Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/funko-pop-chase-exclusives-holiday-guide-canada" style={a}>Funko Pop Chase and Exclusives: How to Read the Box</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={a}>How to Check What a Collectible Is Really Worth</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={a}>How to Spot Fake and Bootleg Collectibles</Link></li>

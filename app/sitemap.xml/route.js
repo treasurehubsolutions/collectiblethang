@@ -1,6 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
+import { getCategories } from '../../lib/products'
 
 export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
+export const revalidate = 0
 export const runtime = 'nodejs'
 
 export async function GET() {
@@ -87,6 +90,7 @@ export async function GET() {
     `<url><loc>${baseUrl}/blog/how-to-check-collectible-value-sold-listings-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/what-to-check-when-your-collectible-arrives-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/order-collectibles-early-holiday-shipping-canada-guide</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `<url><loc>${baseUrl}/blog/avengers-doomsday-marvel-legends-collecting-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/mystery-blind-box-collectibles-buying-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/trading-cards-raw-vs-graded-buying-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/clean-loose-action-figures-diecast-cars-safely-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
@@ -94,6 +98,9 @@ export async function GET() {
     `<url><loc>${baseUrl}/blog/lego-technic-sets-collecting-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/batman-collectibles-collecting-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/blog/large-scale-diecast-model-cars-1-18-1-24-1-43-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `<url><loc>${baseUrl}/blog/mattel-brick-shop-hot-wheels-building-sets-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `<url><loc>${baseUrl}/blog/hot-wheels-2027-mainline-super-treasure-hunt-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
+    `<url><loc>${baseUrl}/blog/mandalorian-and-grogu-collectibles-guide-canada</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`,
     `<url><loc>${baseUrl}/returns</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
     `<url><loc>${baseUrl}/faq</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
     `<url><loc>${baseUrl}/contact</loc><lastmod>${now}</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>`,
@@ -106,6 +113,8 @@ export async function GET() {
   if (supabaseUrl && supabaseKey) {
     try {
       const supabase = createClient(supabaseUrl, supabaseKey, {
+        // Sans "no-store", Next.js garde en cache la liste des produits : le sitemap restait perime
+        global: { fetch: (input, init = {}) => fetch(input, { ...init, cache: 'no-store' }) },
         auth: {
           persistSession: false,
           autoRefreshToken: false,
@@ -122,6 +131,7 @@ export async function GET() {
           .select('id')
           .eq('enabled', true)
           .gt('stock', 0)
+          .order('id')
           .range(from, from + 999)
         if (res.error) { error = res.error; break }
         if (!res.data || res.data.length === 0) break
@@ -143,11 +153,21 @@ export async function GET() {
     }
   }
 
-  console.log('[sitemap] total URLs=', staticUrls.length + dynamicUrls.length)
+  // Pages de categorie : memes categories que le menu de la boutique (en stock, avec photo)
+  // et memes URL que la balise canonique de /shop
+  let categoryUrls = []
+  if (supabaseUrl && supabaseKey) {
+    categoryUrls = (await getCategories())
+      .map(([c]) => c)
+      .filter((c) => c && c !== 'null' && c === c.trim())
+      .map((c) => `<url><loc>${baseUrl}/shop?category=${encodeURIComponent(c)}</loc><lastmod>${now}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`)
+  }
+
+  console.log('[sitemap] total URLs=', staticUrls.length + categoryUrls.length + dynamicUrls.length)
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...staticUrls, ...dynamicUrls].join('\n')}
+${[...staticUrls, ...categoryUrls, ...dynamicUrls].join('\n')}
 </urlset>`
 
   return new Response(xml, {

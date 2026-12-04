@@ -109,7 +109,7 @@ export default function Article() {
       <p style={p}>Browse our current <Link href="/shop?category=Funko%20Pop" style={lk}>Funko Pop</Link> selection and the full <Link href="/shop" style={lk}>shop</Link> at The Shelf Cartel, with honest condition notes and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one character, check the number and the sticker, and add one great figure to your shelf.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/harry-potter-collectibles-collecting-guide-canada" style={{ color: '#e8b820' }}>Harry Potter Collectibles Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/ou-acheter-funko-pop-rares-canada" style={lk}>Where to Buy Rare Funko Pop Figures in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={lk}>How to Store and Display Die-Cast Cars and Funko Pop Figures</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={lk}>Holiday Gift Guide for Collectors in Canada</Link></li>

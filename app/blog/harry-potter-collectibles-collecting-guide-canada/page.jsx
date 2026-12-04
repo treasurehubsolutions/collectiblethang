@@ -6,13 +6,17 @@ const DESC = "How to buy and collect Harry Potter collectibles in Canada: choose
 const SEO_TITLE = "Harry Potter Collectibles Guide for Canada"
 const SEO_DESC = "Collecting Harry Potter figures, wands and replicas in Canada: choose a focus, check condition, spot copies and compare sold prices."
 const SLUG = 'harry-potter-collectibles-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/T4AAAeSwOxZo1Bwz/s-l1600.jpg"
+const ALT1 = "Hallmark Harry Potter Butterbeer Ornament 2025 Keepsake Wizarding World New"
+const IMG2 = "https://i.ebayimg.com/images/g/QXwAAeSwI29o3Cy9/s-l1600.jpg"
+const ALT2 = "My Life As Harry Potter GRYFFINDOR Posable 18-inch Doll Blonde Hair NEW IN BOX"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 1200, height: 1600, alt: ALT1 }, { url: IMG2, width: 574, height: 1045, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,6 +57,7 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Figures, wands and display pieces: here is how to choose a focus, check box and item condition, avoid unofficial copies and compare real sold prices before you buy Harry Potter collectibles in Canada.</p>
+      <img src={IMG1} alt={ALT1} width={1200} height={1600} loading="eager" style={fig} />
       {sections.map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -60,6 +65,7 @@ export default function Article() {
           {s.list && <ul style={{ ...p, paddingLeft: 22 }}>{s.list.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={574} height={1045} loading="lazy" style={fig} />
       <h2 style={h2}>Shop Collectibles in Canada</h2>
       <p style={p}>Browse our current <Link href="/shop" style={{ color: '#e8b820' }}>toys and collectibles</Link>, with honest condition and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: choose one character or format, check the box and item condition, and buy from a seller who shows real photos.</p>

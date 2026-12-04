@@ -3,16 +3,20 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = "Disney Collectibles in Canada: A Collector's Guide to Figures, Plush, Pins and Die-Cast"
 const DESC = "How to collect Disney in Canada: pick a franchise and format, check condition and licensing marks, spot fakes, compare sold prices, plan shipping and display pieces safely."
-const SEO_TITLE = "Disney Collectibles Guide for Canadian Collectors"
+const SEO_TITLE = "Disney Collectibles Guide for Canada"
 const SEO_DESC = "Collecting Disney figures, plush, pins and die-cast in Canada: choose a focus, check licence marks and condition, spot fakes and compare sold prices."
 const SLUG = 'disney-collectibles-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/Rr8AAeSwBGxpzbl4/s-l1600.jpg"
+const ALT1 = "Hasbro Disney Villains Black & Brights 4-Pack Dolls 11” Cruella Maleficent"
+const IMG2 = "https://i.ebayimg.com/images/g/0BYAAeSwR8hpiiMr/s-l1600.jpg"
+const ALT2 = "Disney Zizzle Pirates of the Caribbean Captain Jack Sparrow 3.75in Figure New"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 738, height: 500, alt: ALT1 }, { url: IMG2, width: 1200, height: 1600, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,6 +57,7 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Figures, plush, pins and die-cast: here is how to choose a focus, check licence marks and condition, avoid fakes and compare real sold prices before you buy Disney collectibles in Canada.</p>
+      <img src={IMG1} alt={ALT1} width={738} height={500} loading="eager" style={fig} />
       {sections.map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -60,6 +65,7 @@ export default function Article() {
           {s.list && <ul style={{ ...p, paddingLeft: 22 }}>{s.list.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={1200} height={1600} loading="lazy" style={fig} />
       <h2 style={h2}>Shop Collectibles in Canada</h2>
       <p style={p}>Browse our current <Link href="/shop" style={{ color: '#e8b820' }}>toys and collectibles</Link>, with honest condition and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: choose one character or film, check the licence marks and condition, and buy from a seller who shows real photos.</p>

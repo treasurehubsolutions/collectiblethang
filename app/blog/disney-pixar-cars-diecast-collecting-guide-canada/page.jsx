@@ -6,13 +6,17 @@ const DESC = 'A practical guide to collecting Disney Pixar Cars die-cast in Cana
 const SEO_TITLE = "Disney Pixar Cars Die-Cast Collecting Guide"
 const SEO_DESC = "Collect Disney Pixar Cars die-cast in Canada: scale, packaging, multi-packs, condition checks, storage and what to check before you buy."
 const SLUG = 'disney-pixar-cars-diecast-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/VbUAAeSwaSpqubO2/s-l1600.jpg"
+const ALT1 = "Disney Pixar Cars 20th Anniversary Radiator Springs 5-Pack Mattel NEW SEAL"
+const IMG2 = "https://i.ebayimg.com/images/g/~88AAeSw3E1q38gl/s-l1600.jpg"
+const ALT2 = "Mattel Disney Pixar Cars Christmas Winter 5-Pack Holiday Lightning McQueen NEW"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 738, height: 842, alt: ALT1 }, { url: IMG2, width: 738, height: 728, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,12 +57,14 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Disney Pixar Cars die-cast is a fun and affordable corner of the hobby. This guide covers scale, versions, packaging, condition, fakes and storage so you can build a Cars collection in Canada with confidence.</p>
+      <img src={IMG1} alt={ALT1} width={738} height={842} loading="eager" style={fig} />
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={738} height={728} loading="lazy" style={fig} />
       {sections.slice(6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -80,6 +86,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/what-to-check-when-your-collectible-arrives-canada" style={a}>Your Collectible Just Arrived: A 10-Minute Inspection Checklist</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={a}>Holiday Gift Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/cyber-monday-collectibles-online-shopping-guide-canada" style={a}>Cyber Monday 2026 for Collectors in Canada</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/disney-collectibles-collecting-guide-canada" style={a}>Disney Collectibles in Canada: A Collector's Guide to Figures, Plush, Pins and Die-Cast</Link></li>
       </ul></nav>
     </article>
   )

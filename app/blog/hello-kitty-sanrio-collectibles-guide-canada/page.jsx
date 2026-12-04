@@ -3,16 +3,20 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Hello Kitty and Sanrio Collectibles in Canada: A Buyer\'s Guide to Plush, Figures and Blind Boxes'
 const DESC = 'How to collect Hello Kitty and Sanrio plush, figures and blind boxes in Canada: pick a character and format, check tags and condition, spot fakes, compare sold prices and plan shipping.'
-const SEO_TITLE = "Hello Kitty and Sanrio Collectibles Buyer's Guide"
+const SEO_TITLE = "Hello Kitty and Sanrio Buyer's Guide"
 const SEO_DESC = "Collect Hello Kitty and Sanrio plush, figures and blind boxes in Canada: pick a character, check tags, spot fakes and compare sold prices."
 const SLUG = 'hello-kitty-sanrio-collectibles-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/xSgAAeSwMndqVmf3/s-l1600.jpg"
+const ALT1 = "Teenage Mutant Ninja Turtles Hello Kitty Happy Meal Toys MY MELODY x LEONARDO"
+const IMG2 = "https://i.ebayimg.com/images/g/HykAAeSwyudqgjBJ/s-l1600.jpg"
+const ALT2 = "TMNT x Hello Kitty & Friends Lot of 2 Figures Complete Cards & Boxes Happy Meal"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 735, height: 565, alt: ALT1 }, { url: IMG2, width: 1123, height: 870, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,6 +57,7 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>From plush and figures to blind boxes, here is how to choose, check and buy Hello Kitty and Sanrio collectibles with confidence, whether you are building a shelf or shopping for a fan.</p>
+      <img src={IMG1} alt={ALT1} width={735} height={565} loading="eager" style={fig} />
       {sections.map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -60,11 +65,12 @@ export default function Article() {
           {s.list && <ul style={{ ...p, paddingLeft: 22 }}>{s.list.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={1123} height={870} loading="lazy" style={fig} />
       <h2 style={h2}>Shop Collectibles in Canada</h2>
       <p style={p}>Browse our current <Link href="/shop" style={{ color: '#e8b820' }}>toys and collectibles</Link>, with honest condition and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: pick one focus, check condition and completeness, and buy from a seller who shows real photos.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/mystery-blind-box-collectibles-buying-guide-canada" style={{ color: '#e8b820' }}>Mystery and Blind Box Collectibles Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={{ color: '#e8b820' }}>How to Spot Fake and Bootleg Collectibles</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={{ color: '#e8b820' }}>How to Check a Collectible's Value With Sold Listings</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={{ color: '#e8b820' }}>Collectible Condition Terms Explained</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/squishmallows-plush-collecting-guide-canada" style={{ color: '#e8b820' }}>Squishmallows and Plush Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/calico-critters-playmobil-collecting-guide-canada" style={{ color: '#e8b820' }}>Calico Critters and Playmobil Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/what-to-check-when-your-collectible-arrives-canada" style={{ color: '#e8b820' }}>What to Check When Your Collectible Arrives</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>Die-Cast and Funko Storage and Display Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectors-stocking-stuffers-under-20-canada" style={{ color: '#e8b820' }}>Collectors Stocking Stuffers Under $20</Link></li></ul></nav>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/disney-collectibles-collecting-guide-canada" style={{ color: '#e8b820' }}>Disney Collectibles in Canada: A Collector's Guide to Figures, Plush, Pins and Die-Cast</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/tamagotchi-virtual-pets-collecting-guide-canada" style={{ color: '#e8b820' }}>Tamagotchi and Virtual Pets in Canada: A Collector Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/mystery-blind-box-collectibles-buying-guide-canada" style={{ color: '#e8b820' }}>Mystery and Blind Box Collectibles Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={{ color: '#e8b820' }}>How to Spot Fake and Bootleg Collectibles</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={{ color: '#e8b820' }}>How to Check a Collectible's Value With Sold Listings</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={{ color: '#e8b820' }}>Collectible Condition Terms Explained</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/squishmallows-plush-collecting-guide-canada" style={{ color: '#e8b820' }}>Squishmallows and Plush Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/calico-critters-playmobil-collecting-guide-canada" style={{ color: '#e8b820' }}>Calico Critters and Playmobil Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/what-to-check-when-your-collectible-arrives-canada" style={{ color: '#e8b820' }}>What to Check When Your Collectible Arrives</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>Die-Cast and Funko Storage and Display Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectors-stocking-stuffers-under-20-canada" style={{ color: '#e8b820' }}>Collectors Stocking Stuffers Under $20</Link></li></ul></nav>
     </article>
   )
 }

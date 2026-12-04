@@ -80,6 +80,7 @@ export default function Article() {
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: choose your team or era, set a maximum price per car and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
       <ul style={{ ...p, paddingLeft: 22 }}>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/jdm-hot-wheels-collecting-guide-canada" style={a}>JDM Hot Wheels Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-premium-vs-mainline" style={a}>Hot Wheels Premium vs Mainline: How to Tell the Difference</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/guide-debuter-collection-hot-wheels" style={a}>How to Start a Hot Wheels Collection</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/buying-collectibles-on-ebay-canada-checklist" style={a}>Buying Collectibles on eBay Canada: An 8-Step Checklist</Link></li>

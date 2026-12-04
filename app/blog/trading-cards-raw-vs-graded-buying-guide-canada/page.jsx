@@ -3,7 +3,7 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Trading Cards in Canada: Raw vs Graded, and How to Buy Without Getting Burned'
 const DESC = 'Pokemon, hockey and other trading cards can be bought raw or graded. Learn how to judge centering, corners and surfaces, read a grading slab, spot fakes, compare sold prices and protect cards in the mail.'
-const SEO_TITLE = 'Raw vs Graded Trading Cards: Buy Smart in Canada'
+const SEO_TITLE = 'Raw vs Graded Trading Cards: Buy Smart'
 const SEO_DESC = 'Trading card buying tips for Canada: raw or graded, condition checks, slab details, fakes, sold prices and safe shipping for Pokemon and hockey cards.'
 const SLUG = 'trading-cards-raw-vs-graded-buying-guide-canada'
 const IMG1 = 'https://i.ebayimg.com/images/g/zOoAAeSwVvNpe9WD/s-l1600.jpg'
@@ -74,7 +74,7 @@ export default function Article() {
         </section>
       ))}
       <h2 style={h2}>Shop collectibles in Canada</h2>
-      <p style={p}>Browse <Link href="/shop?category=Pokemon" style={a}>Pokemon</Link>, <Link href="/shop?category=Funko%20Pop" style={a}>Funko Pop</Link> and <Link href="/shop?category=Hot%20Wheels" style={a}>Hot Wheels</Link> at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
+      <p style={p}>Browse <Link href="/shop?category=Pok%C3%A9mon" style={a}>Pokemon</Link>, <Link href="/shop?category=Funko%20Pop" style={a}>Funko Pop</Link> and <Link href="/shop?category=Hot%20Wheels" style={a}>Hot Wheels</Link> at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: decide whether you want raw or graded, note the exact set and card number, and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
       <ul style={{ ...p, paddingLeft: 22 }}>

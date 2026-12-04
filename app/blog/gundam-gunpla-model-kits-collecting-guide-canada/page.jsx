@@ -3,7 +3,7 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = "Gundam and Gunpla Model Kits Collecting Guide for Canadian Collectors"
 const DESC = "A practical guide to buying Gundam and Gunpla model kits in Canada: grades, sealed or built, missing parts, decals, tools, fakes, sold prices, storage and shipping."
-const SEO_TITLE = "Gundam and Gunpla Model Kits Guide for Canada"
+const SEO_TITLE = 'Gundam and Gunpla Model Kits Guide'
 const SEO_DESC = "Buy Gundam and Gunpla model kits in Canada: grades, sealed or built, missing parts, fakes, sold prices and storage tips."
 const SLUG = "gundam-gunpla-model-kits-collecting-guide-canada"
 
@@ -11,8 +11,8 @@ export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA', images: [{ url: `${BASE}/logo.jpg`, alt: 'The Shelf Cartel logo' }] },
+  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC, images: [`${BASE}/logo.jpg`] },
 }
 
 const sections = [
@@ -81,7 +81,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={a}>LEGO Buying Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={a}>Holiday Gift Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/cyber-monday-collectibles-online-shopping-guide-canada" style={a}>Cyber Monday 2026 for Collectors in Canada</Link></li>
-      </ul></nav>
+      <li style={{ marginBottom: 6 }}><Link href="/blog/anime-figures-collecting-guide-canada" style={a}>Anime Figures Collecting Guide for Canadian Collectors</Link></li></ul></nav>
     </article>
   )
 }

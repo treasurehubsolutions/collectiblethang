@@ -3,16 +3,20 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = "Monster High and Bratz Dolls in Canada: A Fashion Doll Collector Buying Guide"
 const DESC = "How to buy and collect Monster High and Bratz dolls in Canada: choose a line, check outfits, accessories and boxes, spot unofficial copies, compare sold prices and store dolls safely."
-const SEO_TITLE = "Monster High and Bratz Doll Collecting Guide"
+const SEO_TITLE = 'Monster High and Bratz Collecting Guide'
 const SEO_DESC = "Collecting Monster High and Bratz dolls in Canada: choose a line, check outfits and boxes, spot copies and compare sold prices."
 const SLUG = 'monster-high-bratz-fashion-dolls-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/zYcAAeSwHVtq98Mj/s-l1600.jpg"
+const ALT1 = "Monster High Skulltimate Secrets Draculaura Gore-Geous Oasis Doll In Locker"
+const IMG2 = "https://i.ebayimg.com/images/g/o6UAAeSwBDJq98QE/s-l1600.jpg"
+const ALT2 = "Monster High Skulltimate Secrets Gore-geous Oasis Lagoona Blue Doll Playset"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 578, height: 709, alt: ALT1 }, { url: IMG2, width: 634, height: 869, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,6 +57,7 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Dolls, outfits and accessories: here is how to choose a line, check condition and boxes, avoid unofficial copies and compare real sold prices before you buy Monster High and Bratz dolls in Canada.</p>
+      <img src={IMG1} alt={ALT1} width={578} height={709} loading="eager" style={fig} />
       {sections.map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -60,10 +65,13 @@ export default function Article() {
           {s.list && <ul style={{ ...p, paddingLeft: 22 }}>{s.list.map(l => <li key={l} style={{ marginBottom: 6 }}>{l}</li>)}</ul>}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={634} height={869} loading="lazy" style={fig} />
       <h2 style={h2}>Shop Collectibles in Canada</h2>
       <p style={p}>Browse our current <Link href="/shop" style={{ color: '#e8b820' }}>toys and collectibles</Link>, with honest condition and shipping across Canada and the USA. New items arrive every week.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: choose one line or doll, check the accessories and item condition, and buy from a seller who shows real photos.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/polly-pocket-mini-playsets-collecting-guide-canada" style={a}>Polly Pocket Collecting in Canada: A Mini Playset Collector Buying Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/lol-surprise-hatchimals-surprise-toys-collecting-guide-canada" style={a}>LOL Surprise, Hatchimals and Surprise Toys in Canada: A Collector Buying Guide</Link></li>
 <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/barbie-doll-collecting-guide-canada" style={{ color: '#e8b820' }}>Barbie Doll Collecting Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/retro-80s-90s-nostalgia-toys-collecting-guide-canada" style={{ color: '#e8b820' }}>Retro 80s and 90s Nostalgia Toys Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/mystery-blind-box-collectibles-buying-guide-canada" style={{ color: '#e8b820' }}>Mystery Blind Box Buying Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={{ color: '#e8b820' }}>Collectible Condition Terms Explained</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-spot-fake-bootleg-collectibles-canada" style={{ color: '#e8b820' }}>How to Spot Fake and Bootleg Collectibles</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={{ color: '#e8b820' }}>How to Check a Collectible Value With Sold Listings</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={{ color: '#e8b820' }}>Die-Cast and Funko Storage and Display Guide</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={{ color: '#e8b820' }}>Keep Collectibles in the Box or Open Them?</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/what-to-check-when-your-collectible-arrives-canada" style={{ color: '#e8b820' }}>What to Check When Your Collectible Arrives</Link></li></ul></nav>
     </article>
   )

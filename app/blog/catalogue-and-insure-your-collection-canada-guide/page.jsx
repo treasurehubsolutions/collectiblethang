@@ -106,7 +106,7 @@ export default function Article() {
       <p style={p}>Add to your shelf with our <Link href="/shop?category=Funko%20Pop" style={lk}>Funko Pop</Link>, <Link href="/shop?category=Hot%20Wheels" style={lk}>Hot Wheels</Link> and <Link href="/shop?category=Star%20Wars" style={lk}>Star Wars</Link> collections, or see everything new in the <Link href="/shop" style={lk}>shop</Link>. We use real photos of the actual item, describe the condition honestly and ship across Canada and the USA.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Our rule of thumb: one row and two photos for every piece, and a call to your insurer once a year.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/model-trains-ho-n-scale-collecting-guide-canada" style={{ color: '#e8b820' }}>Model Trains HO and N Scale Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={lk}>Diecast and Funko Storage and Display Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={lk}>How to Check Collectible Value With Sold Listings</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={lk}>Collectible Condition Terms Explained</Link></li>

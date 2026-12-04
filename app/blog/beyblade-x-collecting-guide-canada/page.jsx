@@ -6,13 +6,15 @@ const DESC = 'A practical Beyblade X guide for Canadian parents and collectors: 
 const SEO_TITLE = "Beyblade X Collecting Guide for Canada"
 const SEO_DESC = "Beyblade X guide for Canadian parents and collectors: how parts fit, how to check a set, compare sold prices and avoid mismatched or fake parts."
 const SLUG = 'beyblade-x-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/p2AAAeSwzopq~OOK/s-l1600.jpg"
+const ALT1 = "Beyblade X Valor Bison FB New In Box Hasbro Takara Tomy Battle Top Spinning Toy"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 640, height: 640, alt: ALT1 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -54,6 +56,7 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Beyblade X is a build-your-own battle top line. Here is how to understand the parts, check a set and buy with confidence, whether you are shopping for a young fan or building a collection.</p>
+      <img src={IMG1} alt={ALT1} width={640} height={640} loading="eager" style={fig} />
       {sections.map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>

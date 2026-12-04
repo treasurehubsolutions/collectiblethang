@@ -382,8 +382,27 @@ const posts = [
     title: "Tamagotchi and Virtual Pets in Canada: A Collector Buying Guide",
     excerpt: 'Original or reissue, shell and screen condition, battery tests, fakes and sold prices: how to buy Tamagotchi and virtual pets with confidence.',
   },
+  {
+    href: '/blog/mattel-brick-shop-hot-wheels-building-sets-guide-canada',
+    title: 'Mattel Brick Shop Hot Wheels: Which Building Set Belongs on Your Shelf?',
+    excerpt: 'Speed, Elite, Premium and the new Racer Series for 2027: scales, ages, piece counts and what to check on the box before you buy.',
+  },
+  {
+    href: '/blog/avengers-doomsday-marvel-legends-collecting-guide-canada',
+    title: 'Avengers: Doomsday Marvel Legends: How to Collect the New Figures in Canada',
+    excerpt: 'The film arrives December 18. Know what you are buying, beat presale traps and compare sold prices.',
+  },
+  {
+    href: '/blog/hot-wheels-2027-mainline-super-treasure-hunt-guide-canada',
+    title: 'Hot Wheels 2027 Mainline: The New Super Treasure Hunt and How to Hunt Smart in Canada',
+    excerpt: 'What is in the first 2027 case, which Super Treasure Hunt was revealed and how to check, hunt and buy without overpaying.',
+  },
+  {
+    href: '/blog/mandalorian-and-grogu-collectibles-guide-canada',
+    title: 'The Mandalorian and Grogu Collectibles: What to Collect Now the Movie Is on Disney+',
+    excerpt: 'Black Series, Vintage Collection or Funko Pop: pick a line, read the box, avoid fakes and skip hype prices.',
+  },
 ]
-
 export default function Blog() {
   return (
     <div style={{ maxWidth: 780, margin: '0 auto', padding: '32px 20px 64px' }}>

@@ -3,16 +3,20 @@ import Link from 'next/link'
 const BASE = 'https://theshelfcartel.com'
 const TITLE = 'Retro 80s and 90s Nostalgia Toys Collecting Guide for Canadian Collectors'
 const DESC = 'A practical guide to collecting retro 80s and 90s toys in Canada: completeness, condition, packaging, reproductions, sold prices, storage and shipping.'
-const SEO_TITLE = "Retro 80s and 90s Toys Collecting Guide for Canada"
+const SEO_TITLE = "Retro 80s and 90s Toys Guide for Canada"
 const SEO_DESC = "Collect retro 80s and 90s toys in Canada: completeness, condition, packaging, reproductions, sold prices and storage tips."
 const SLUG = 'retro-80s-90s-nostalgia-toys-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/hDwAAeSwHTZpemzR/s-l1600.jpg"
+const ALT1 = "Vintage McDonald's 1994 The Flintstones Movie Dino & Pebbles Car Happy Meal Toy"
+const IMG2 = "https://i.ebayimg.com/00/s/ODkxWDE1MzY=/z/YJ8AAeSwHO1qUPYr/$_57.PNG?set_id=880000500F"
+const ALT2 = "Vintage Mattel 1981-1984 Masters of The Universe Loose Figures, 1981 Webstor listing"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 1199, height: 1599, alt: ALT1 }, { url: IMG2, width: 1536, height: 891, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,12 +57,14 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Retro toys from the 80s and 90s are back on collectors' shelves. This guide covers completeness, condition, packaging, reproductions, sold prices and storage so you can build a collection in Canada with confidence.</p>
+      <img src={IMG1} alt={ALT1} width={1199} height={1599} loading="eager" style={fig} />
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={1536} height={891} loading="lazy" style={fig} />
       {sections.slice(6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -69,7 +75,7 @@ export default function Article() {
       <p style={p}>Browse toys and collectibles at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: write down the exact toy names and the parts that should come with them, set a maximum delivered price and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/sonic-the-hedgehog-collectibles-guide-canada" style={{ color: '#e8b820' }}>Sonic the Hedgehog Collectibles in Canada: A Buyer&apos;s Guide to Figures, Plush and Retro Games</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/star-trek-collectibles-collecting-guide-canada" style={{ color: '#e8b820' }}>Star Trek Collectibles Guide for Canadian Fans</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/monster-high-bratz-fashion-dolls-collecting-guide-canada" style={{ color: '#e8b820' }}>Monster High and Bratz Dolls Buying Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/barbie-doll-collecting-guide-canada" style={a}>Barbie Doll Collecting Guide for Canadian Collectors</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/vhs-tapes-collecting-guide-canada" style={a}>VHS Tapes Collecting Guide for Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={a}>Keep Collectibles in the Box or Open Them?</Link></li>

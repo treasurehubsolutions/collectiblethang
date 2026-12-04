@@ -11,8 +11,8 @@ export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA', images: [{ url: `${BASE}/logo.jpg`, alt: 'The Shelf Cartel logo' }] },
+  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC, images: [`${BASE}/logo.jpg`] },
 }
 
 const sections = [
@@ -69,7 +69,7 @@ export default function Article() {
       <p style={p}>Browse toys and collectibles at The Shelf Cartel, with honest condition and shipping across Canada and the USA. See the <Link href="/shop" style={a}>full shop</Link> for the current selection.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Next step: write down the exact character names and sizes you want, set a maximum delivered price and check recent sold prices before you buy.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/pokemon-figures-plush-collecting-guide-canada" style={{ color: '#e8b820' }}>Pokemon Figures and Plush Collecting Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/barbie-doll-collecting-guide-canada" style={a}>Barbie Doll Collecting Guide for Canadian Collectors</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={a}>Keep Collectibles in the Box or Open Them?</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectible-condition-terms-explained-canada" style={a}>Collectible Condition Terms Explained</Link></li>
@@ -80,7 +80,8 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={a}>LEGO Buying Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={a}>Holiday Gift Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/cyber-monday-collectibles-online-shopping-guide-canada" style={a}>Cyber Monday 2026 for Collectors in Canada</Link></li>
-      </ul></nav>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/hello-kitty-sanrio-collectibles-guide-canada" style={a}>Hello Kitty and Sanrio Collectibles in Canada: A Buyer&apos;s Guide to Plush, Figures and Blind Boxes</Link></li>
+      <li style={{ marginBottom: 6 }}><Link href="/blog/care-bears-plush-collectibles-collecting-guide-canada" style={a}>Care Bears Collectibles in Canada: A Plush and Figure Buying Guide</Link></li></ul></nav>
     </article>
   )
 }

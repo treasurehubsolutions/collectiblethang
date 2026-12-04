@@ -6,13 +6,17 @@ const DESC = 'A practical guide to collecting Barbie dolls in Canada: boxed vs l
 const SEO_TITLE = "Barbie Doll Collecting Guide for Canada"
 const SEO_DESC = "Collect Barbie dolls in Canada: boxed or loose, outfits and accessories, condition checks, fakes, storage and what to check before you buy."
 const SLUG = 'barbie-doll-collecting-guide-canada'
+const IMG1 = "https://i.ebayimg.com/images/g/abgAAeSwvnRq9kqz/s-l1600.jpg"
+const ALT1 = "2020 Barbie “Big City Big Dreams” 3 Doll Play Set Daisy Teresa & Rafa #GXF28 New"
+const IMG2 = "https://i.ebayimg.com/images/g/4PgAAeSwfxlpf95U/s-l1600.jpg"
+const ALT2 = "Barbie You Can Be Anything Para Alpine Doll Brand New Mattel 2021"
 
 export const metadata = {
   title: `${SEO_TITLE} | The Shelf Cartel`,
   description: SEO_DESC,
   alternates: { canonical: `${BASE}/blog/${SLUG}` },
-  openGraph: { title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
-  twitter: { card: 'summary_large_image', title: SEO_TITLE, description: SEO_DESC },
+  openGraph: { images: [{ url: IMG1, width: 1600, height: 1356, alt: ALT1 }, { url: IMG2, width: 601, height: 729, alt: ALT2 }], title: SEO_TITLE, description: SEO_DESC, type: 'article', url: `${BASE}/blog/${SLUG}`, siteName: 'The Shelf Cartel', locale: 'en_CA' },
+  twitter: { card: 'summary_large_image', images: [IMG1], title: SEO_TITLE, description: SEO_DESC },
 }
 
 const sections = [
@@ -53,12 +57,14 @@ export default function Article() {
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
       <p style={p}>Barbie is one of the most recognisable names in collecting. This guide covers boxed and loose dolls, accessories, condition, fakes, sold prices and storage so you can build a collection in Canada with confidence.</p>
+      <img src={IMG1} alt={ALT1} width={1600} height={1356} loading="eager" style={fig} />
       {sections.slice(0, 6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
           {s.p.map((t, i) => <p key={i} style={p}>{t}</p>)}
         </section>
       ))}
+      <img src={IMG2} alt={ALT2} width={601} height={729} loading="lazy" style={fig} />
       {sections.slice(6).map(s => (
         <section key={s.h}>
           <h2 style={h2}>{s.h}</h2>
@@ -80,6 +86,10 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={a}>LEGO Buying Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={a}>Holiday Gift Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/cyber-monday-collectibles-online-shopping-guide-canada" style={a}>Cyber Monday 2026 for Collectors in Canada</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/monster-high-bratz-fashion-dolls-collecting-guide-canada" style={a}>Monster High and Bratz Fashion Dolls Collecting Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/polly-pocket-mini-playsets-collecting-guide-canada" style={a}>Polly Pocket Mini Playsets Collecting Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/retro-80s-90s-nostalgia-toys-collecting-guide-canada" style={a}>Retro 80s and 90s Nostalgia Toys Collecting Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/hello-kitty-sanrio-collectibles-guide-canada" style={a}>Hello Kitty and Sanrio Collectibles Guide</Link></li>
       </ul></nav>
     </article>
   )

@@ -95,7 +95,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/pokemon-cards-collecting-canada-beginners" style={{ color: '#e8b820' }}>Pokémon Cards for Beginners: Condition, Sets and Smart Buying</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={{ color: '#e8b820' }}>Holiday Gift Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/lego-buying-guide-collectors-canada" style={{ color: '#e8b820' }}>LEGO Buying Guide for Collectors</Link></li>
-      </ul></nav>
+      <li style={{ marginBottom: 6 }}><Link href="/blog/trading-cards-raw-vs-graded-buying-guide-canada" style={{ color: '#e8b820' }}>Trading Cards in Canada: Raw vs Graded</Link></li><li style={{ marginBottom: 6 }}><Link href="/blog/pokemon-figures-plush-collecting-guide-canada" style={{ color: '#e8b820' }}>Pokemon Figures and Plush in Canada: A Collector's Guide</Link></li></ul></nav>
     </article>
   )
 }

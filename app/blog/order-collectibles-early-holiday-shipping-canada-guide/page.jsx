@@ -86,7 +86,7 @@ export default function Article() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog` }, { '@type': 'ListItem', position: 3, name: TITLE, item: `${BASE}/blog/${SLUG}` }] }).replace(/</g, '\\u003c') }} />
       <Link href="/blog" aria-label="Back to the blog" style={{ color: '#a0a0ae', fontSize: 13, textDecoration: 'none' }}>{'← Blog'}</Link>
       <h1 style={{ fontFamily: 'Bebas Neue', fontSize: 'clamp(32px,5vw,48px)', letterSpacing: 1.5, color: '#fff', lineHeight: 1.05, margin: '14px 0 16px' }}>{TITLE}</h1>
-      <p style={p}>Black Friday is days away and the holiday parcel rush has started. If you are buying Funko Pops, Hot Wheels, Star Wars figures or other collectibles as gifts in Canada, a little planning now keeps the gift from arriving after the holidays. Here is a practical shipping checklist.</p>
+      <p style={p}>The holiday parcel rush runs from Black Friday weekend through December. If you are buying Funko Pops, Hot Wheels, Star Wars figures or other collectibles as gifts in Canada, a little planning now keeps the gift from arriving after the holidays. Here is a practical shipping checklist.</p>
       <Fig src={IMG1} alt={ALT1} c="Boxed collectibles such as Funko Pop chase figures need sturdy packaging for holiday shipping." eager />
       {sections.slice(0, 3).map(s => <Sec key={s.h} s={s} />)}
       <Fig src={IMG3} alt={ALT3} c="Carded and boxed figures are best shipped in a solid outer box." />
@@ -98,7 +98,7 @@ export default function Article() {
       <p style={p}>Browse our <Link href="/shop?category=Funko%20Pop" style={lk}>Funko Pop</Link>, <Link href="/shop?category=Hot%20Wheels" style={lk}>Hot Wheels</Link> and <Link href="/shop?category=Star%20Wars" style={lk}>Star Wars</Link> collections, or see everything new in the <Link href="/shop" style={lk}>shop</Link>. We use real photos of the actual item, describe the condition honestly and ship across Canada and the USA.</p>
       <p style={{ ...p, color: '#fff', fontWeight: 700 }}>Our rule of thumb: order early, add a buffer to the carrier date and keep a small backup gift ready.</p>
       <nav aria-label="Related reading"><h2 style={h2}>Related reading</h2>
-      <ul style={{ ...p, paddingLeft: 22 }}>
+      <ul style={{ ...p, paddingLeft: 22 }}><li style={{ marginBottom: 6 }}><Link href="/blog/advent-calendars-for-collectors-buying-guide-canada" style={{ color: '#e8b820' }}>Advent Calendars for Collectors Buying Guide</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-holiday-gift-guide-canada" style={lk}>Holiday Gift Guide for Collectors in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/collectors-stocking-stuffers-under-20-canada" style={lk}>Collector Stocking Stuffers Under $20 in Canada</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/black-friday-collectibles-guide-canada" style={lk}>Black Friday 2026 for Collectors in Canada</Link></li>
