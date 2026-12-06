@@ -7,6 +7,9 @@ import { cleanTitle } from '../../lib/seo'
 import { BLOG_GUIDES } from '../../lib/blog-guides'
 import { ebaySize } from '../../lib/img'
 
+// ?page= toujours ramene a un entier >= 1
+const pageNumber = v => Math.max(parseInt(v, 10) || 1, 1)
+
 export async function generateMetadata({ searchParams }) {
   const category = searchParams?.category || ''
   const BASE = 'https://theshelfcartel.com'
@@ -17,17 +20,21 @@ export async function generateMetadata({ searchParams }) {
       alternates: { canonical: `${BASE}/shop` },
     }
   }
+  // Pages 2 et suivantes : chacune a sa propre URL canonique et son titre.
+  // Les versions triees (?sort=) continuent de pointer vers la page 1.
+  const page = searchParams?.sort ? 1 : pageNumber(searchParams?.page)
+  const suffix = page > 1 ? ` - Page ${page}` : ''
   if (!category) {
     return {
-      title: 'Shop Toys & Collectibles in Canada | The Shelf Cartel',
+      title: `Shop Toys & Collectibles in Canada${suffix} | The Shelf Cartel`,
       description: 'Shop Hot Wheels, Star Wars, Marvel, Funko Pop, LEGO and more. Carefully inspected collectibles shipped from Quebec to Canada and the USA.',
-      alternates: { canonical: `${BASE}/shop` },
+      alternates: { canonical: page > 1 ? `${BASE}/shop?page=${page}` : `${BASE}/shop` },
     }
   }
   return {
-    title: `${category} for Sale in Canada | The Shelf Cartel`,
+    title: `${category} for Sale in Canada${suffix} | The Shelf Cartel`,
     description: metaDesc(category),
-    alternates: { canonical: `${BASE}/shop?category=${encodeURIComponent(category)}` },
+    alternates: { canonical: `${BASE}/shop?category=${encodeURIComponent(category)}${page > 1 ? `&page=${page}` : ''}` },
   }
 }
 
@@ -57,7 +64,18 @@ const CAT_TEXT = {
   'DEALS': 'Deals on toys and collectibles: bundles, lots and discounted pieces for budget-minded collectors. Quantities are limited, so check back often for new additions.',
 }
 
+// Descriptions meta dediees (<=160 car.) pour les categories dont la 1re phrase de CAT_TEXT est trop longue ou coupee.
+const CAT_META = {
+  'Hot Wheels': 'Hot Wheels mainline cars, treasure hunts and carded finds, each with an honest condition grade. Shipped from Quebec to Canada and the USA. 30-day returns.',
+  'Hot Wheels Premium': 'Hot Wheels Premium cars (Car Culture, Boulevard, Pop Culture) with metal bases and rubber tires. Shipped from Quebec to Canada and the USA. 30-day returns.',
+  'Marvel': 'Marvel action figures, vinyl figures and collectibles with honest condition on every item. Shipped from Quebec to Canada and the USA. 30-day returns.',
+  'McFarlane Figures': 'McFarlane Toys figures with detailed sculpts, from DC Multiverse to other licensed lines. Shipped from Quebec to Canada and the USA. 30-day returns.',
+  'Jurassic Park / World': 'Jurassic Park and Jurassic World figures and collectibles, condition noted on every listing. Shipped from Quebec to Canada and the USA. 30-day returns.',
+  'GI Joe': 'G.I. Joe action figures and vehicles for collectors, with condition noted on each listing. Shipped from Quebec to Canada and the USA. 30-day returns.',
+}
+
 function metaDesc(category) {
+  if (CAT_META[category]) return CAT_META[category]
   const txt = CAT_TEXT[category]
   const base = txt ? txt.split('. ')[0].replace(/\.$/, '') + '. ' : `Shop ${category} collectibles. `
   return `${base}Shipped from Quebec to Canada and the USA. 30-day returns.`.slice(0, 200)
@@ -67,7 +85,7 @@ export default async function ShopPage({ searchParams }) {
   const category = searchParams?.category || ''
   const search = searchParams?.search || ''
   const sort = searchParams?.sort || ''
-  const page = parseInt(searchParams?.page || '1')
+  const page = pageNumber(searchParams?.page)
   const [{ items, total, totalPages }, categories] = await Promise.all([
     getProducts({ category, search, sort, page }),
     getCategories()
@@ -76,7 +94,10 @@ export default async function ShopPage({ searchParams }) {
 
   function buildHref(params) {
     const q = new URLSearchParams({ ...(category&&{category}), ...(sort&&{sort}), ...(search&&{search}), ...params })
-    return `/shop?${q}`
+    // Liens internes identiques a l'URL canonique : pas de page=1, espaces en %20
+    if (q.get('page') === '1') q.delete('page')
+    const s = q.toString().replace(/\+/g, '%20')
+    return s ? `/shop?${s}` : '/shop'
   }
 
   const BASE = 'https://theshelfcartel.com'

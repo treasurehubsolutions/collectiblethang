@@ -121,7 +121,7 @@ export default function Article() {
         <li style={{ marginBottom: 6 }}><Link href="/blog/buying-collectibles-on-ebay-canada-checklist" style={lk}>Buying Collectibles on eBay in Canada: A Checklist</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={lk}>How to Check What a Collectible Is Really Worth: A Sold-Listings Guide for Canadian Collectors</Link></li>
         <li style={{ marginBottom: 6 }}><Link href="/blog/order-collectibles-early-holiday-shipping-canada-guide" style={lk}>Order Collectibles Early: A Holiday Shipping Guide for Canadian Gift Buyers</Link></li>
-        <li style={{ marginBottom: 6 }}><Link href="/blog/alaskan-de-icer-windshield-winter-guide-canada" style={a}>Best Windshield De-Icer Spray in Canada: Alaskan Multi-Purpose De-Icer 3-Pack (Dégivrant Polyvalent) Winter Guide</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/alaskan-de-icer-windshield-winter-guide-canada" style={{ color: '#e8b820' }}>Best Windshield De-Icer Spray in Canada: Alaskan Multi-Purpose De-Icer 3-Pack (Dégivrant Polyvalent) Winter Guide</Link></li>
       </ul></nav>
     </article>
   )

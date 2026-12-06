@@ -1,7 +1,8 @@
-import { FREE_SHIPPING_MIN_CAD, FALLBACK_RATE_CAD, canadaCartRate, usCartRate, isBlockedDestination, BLOCKED_MESSAGE } from '../../../lib/shipping'
+import { FREE_SHIPPING_MIN_CAD, FALLBACK_RATE_CAD, canadaCartRate, usCartRate, isBlockedDestination, BLOCKED_MESSAGE, FLAT_BACKFIRE_CAD, FLAT_ONLY_MESSAGE, isFlatBackfire } from '../../../lib/shipping'
 
+let FLAT_ADD = 0 // montant fixe Backfire ajoute au tarif calcule (par requete)
 function one(amount, days) {
-  return Response.json({ rates: [{ name: 'Livraison standard', amount: amount.toFixed(2), service: 'standard', days }] })
+  return Response.json({ rates: [{ name: 'Livraison standard', amount: (amount + FLAT_ADD).toFixed(2), service: 'standard', days }] })
 }
 
 export async function POST(req) {
@@ -22,9 +23,20 @@ export async function POST(req) {
   // Destinations bloquees, tous produits confondus (ordre d'Alex, 2026-12-04) - avant la livraison gratuite
   if (isBlockedDestination(toCountry, toState, toPostal)) return Response.json({ rates: [], error: BLOCKED_MESSAGE })
 
+  // Briquets Backfire : 35 $ par vehicule, Canada et USA seulement (ordre d'Alex, 2026-12-05)
+  const flat = items.filter(isFlatBackfire)
+  FLAT_ADD = flat.reduce((a, i) => a + FLAT_BACKFIRE_CAD * i.qty, 0)
+  if (flat.length) {
+    if (toCountry !== 'CA' && toCountry !== 'US') return Response.json({ rates: [], error: FLAT_ONLY_MESSAGE })
+    const rest = items.filter(i => !isFlatBackfire(i))
+    if (!rest.length) return one(0, toCountry === 'US' ? '7-14 business days' : '5-14 business days')
+    items.length = 0; items.push(...rest)
+  }
+
   const subtotal = items.reduce((a, i) => a + i.price * i.qty, 0)
   // Livraison gratuite au Canada seulement (ordre d'Alex, 2026-12-04)
   if (toCountry === 'CA' && subtotal >= FREE_SHIPPING_MIN_CAD) {
+    if (FLAT_ADD > 0) return one(0, '5-14 business days')
     return Response.json({ rates: [{ name: '🎉 Free Shipping', amount: '0.00', service: 'free', days: '' }], free: true })
   }
 

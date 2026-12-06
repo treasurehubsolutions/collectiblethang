@@ -80,7 +80,7 @@ export default function Article() {
 <li style={{ marginBottom: 6 }}><Link href="/blog/how-to-check-collectible-value-sold-listings-canada" style={lnk}>How to Check a Collectible Value With Sold Listings</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/keep-collectibles-in-box-or-open-them-guide-canada" style={lnk}>Keep Collectibles in the Box or Open Them?</Link></li>
 <li style={{ marginBottom: 6 }}><Link href="/blog/diecast-funko-storage-display-guide-canada" style={lnk}>Die-Cast and Funko Storage and Display Guide</Link></li>
-        <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-rlc-elite-64-collecting-guide-canada" style={a}>Hot Wheels RLC and Elite 64 Collecting Guide for Canadian Collectors</Link></li>
+        <li style={{ marginBottom: 6 }}><Link href="/blog/hot-wheels-rlc-elite-64-collecting-guide-canada" style={{ color: '#e8b820' }}>Hot Wheels RLC and Elite 64 Collecting Guide for Canadian Collectors</Link></li>
 </ul></nav>
     </article>
   )

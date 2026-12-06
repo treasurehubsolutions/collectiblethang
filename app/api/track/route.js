@@ -18,10 +18,27 @@ function label(h) {
 }
 function clean(v, n = 120) { return String(v || '').slice(0, n).trim() }
 
+// Securite (2026-12-04) : limite de debit simple par IP (memoire de l instance serverless).
+// Ne remplace pas une regle Vercel Firewall, mais coupe le spam basique de page_views.
+const WINDOW_MS = 60 * 1000
+const MAX_HITS = 30
+const hits = new Map()
+function limited(ip) {
+  const now = Date.now()
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v.t > WINDOW_MS) hits.delete(k)
+  const e = hits.get(ip)
+  if (!e || now - e.t > WINDOW_MS) { hits.set(ip, { t: now, n: 1 }); return false }
+  e.n += 1
+  return e.n > MAX_HITS
+}
+
 export async function POST(req) {
   try {
     const ua = req.headers.get('user-agent') || ''
     if (!ua || BOT.test(ua)) return new NextResponse(null, { status: 204 })
+    const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'inconnu'
+    if (limited(ip)) return new NextResponse(null, { status: 204 })
+    if (Number(req.headers.get('content-length') || 0) > 4096) return new NextResponse(null, { status: 204 })
     const b = await req.json().catch(() => null)
     if (!b || typeof b.path !== 'string' || !b.path.startsWith('/')) return new NextResponse(null, { status: 204 })
 

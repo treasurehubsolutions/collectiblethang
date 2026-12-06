@@ -10,6 +10,7 @@ export const metadata = {
     url: 'https://theshelfcartel.com/returns',
     siteName: 'The Shelf Cartel',
     type: 'website',
+    images: [{ url: 'https://theshelfcartel.com/logo.jpg', alt: 'The Shelf Cartel' }],
   },
 }
 
@@ -36,7 +37,7 @@ export default function ReturnsPage() {
       <section style={{marginBottom:32}}>
         <h2 style={{color:'#fff',fontSize:18,fontWeight:700,marginBottom:12}}>How to Return</h2>
         <ol style={{lineHeight:2,fontSize:14,paddingLeft:20}}>
-          <li>Contact us via eBay message or email before shipping your return.</li>
+          <li>Email us before shipping your return. For an eBay order, you can also send an eBay message.</li>
           <li>We will provide the return shipping address (Quebec, Canada).</li>
           <li>Pack the item securely in its original packaging.</li>
           <li>Ship the item back using a trackable shipping method.</li>
@@ -72,7 +73,7 @@ export default function ReturnsPage() {
       <section style={{marginBottom:32}}>
         <h2 style={{color:'#fff',fontSize:18,fontWeight:700,marginBottom:12}}>Contact Us</h2>
         <p style={{lineHeight:1.8,fontSize:14}}>
-          For any return requests or questions, please contact us through eBay or at{' '}
+          For any return requests or questions (website or eBay orders), please email us at{' '}
           <a href="mailto:theshelfcartel@gmail.com" style={{color:'#c9a227'}}>theshelfcartel@gmail.com</a>.
           We respond within 24 hours. See also our <Link href="/faq" style={{color:'#c9a227'}}>FAQ</Link> and{' '}
           <Link href="/livraison" style={{color:'#c9a227'}}>Shipping page</Link>.

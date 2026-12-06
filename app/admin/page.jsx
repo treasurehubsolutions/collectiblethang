@@ -27,12 +27,26 @@ export default function AdminPage() {
   const [tLoading, setTLoading] = useState(false)
   const fileRef = useRef()
 
+  // Lit tout le catalogue, tranche par tranche (meme taille que dans app/api/admin/route.js)
+  async function fetchAllProducts() {
+    const all = []
+    for (let from = 0; ; from += 500) {
+      const res = await fetch('/api/admin?action=list&from=' + from, { headers: { 'x-admin-pw': pw } })
+      if (res.status === 401) throw new Error('Mot de passe incorrect')
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !Array.isArray(data)) throw new Error('Impossible de charger les produits (erreur ' + res.status + ')')
+      all.push(...data)
+      if (data.length < 500) break
+    }
+    // Un produit ajoute pendant le chargement decale les tranches : on retire les doublons
+    return [...new Map(all.map(p => [p.id, p])).values()]
+  }
+
   async function login() {
-    const res = await fetch('/api/admin?action=list', { headers: { 'x-admin-pw': pw } })
-    if (res.status === 401) return alert('Mot de passe incorrect')
-    const data = await res.json()
-    setProducts(data || [])
-    setAuth(true)
+    try {
+      setProducts(await fetchAllProducts())
+      setAuth(true)
+    } catch (e) { alert(e.message) }
   }
 
   function changePw() {
@@ -44,9 +58,7 @@ export default function AdminPage() {
 
   async function loadProducts() {
     setLoading(true)
-    const res = await fetch('/api/admin?action=list', { headers: { 'x-admin-pw': pw } })
-    const data = await res.json()
-    setProducts(data || [])
+    try { setProducts(await fetchAllProducts()) } catch (e) { alert(e.message) }
     setLoading(false)
   }
 
@@ -197,7 +209,7 @@ export default function AdminPage() {
               {filtered.map(p=>(
                 <div key={p.id} style={{display:'flex',alignItems:'center',gap:12,background:p.admin_deleted?'#1a0505':p.enabled?'#12121e':'#0a0a10',border:`1px solid ${p.admin_deleted?'#3a1010':p.enabled?'#1c1c28':'#2a1010'}`,borderRadius:8,padding:'10px 14px',opacity:p.enabled&&!p.admin_deleted?1:.7}}>
                   <div style={{width:52,height:52,borderRadius:6,overflow:'hidden',background:'#0d0d12',flexShrink:0}}>
-                    {p.photos?.[0]?<img src={p.photos[0]} alt="" style={{width:'100%',height:'100%',objectFit:'contain',padding:3}}/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>🛍️</div>}
+                    {p.photos?.[0]?<img src={p.photos[0]} alt="" loading="lazy" style={{width:'100%',height:'100%',objectFit:'contain',padding:3}}/>:<div style={{width:'100%',height:'100%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>🛍️</div>}
                   </div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{fontSize:12,fontWeight:500,color:p.enabled&&!p.admin_deleted?'#ddd':'#555',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.title}</div>
@@ -368,12 +380,14 @@ export default function AdminPage() {
                     <div>
                       <div style={{fontSize:13,fontWeight:700,color:'#ddd'}}>{o.customer} <span style={{color:'#666',fontWeight:400}}>— {o.email}</span></div>
                       <div style={{fontSize:11,color:'#555',marginTop:2}}>{new Date(o.date).toLocaleString('fr-CA')}</div>
+                      {o.shipTo&&<div style={{fontSize:12,color:'#bbb',marginTop:4}}>📦 {o.shipTo}</div>}
                     </div>
                     <div style={{textAlign:'right'}}>
                       <div style={{fontSize:14,fontWeight:800,color:'#e8b820'}}>{o.currency} ${o.amount}</div>
                       <div style={{display:'flex',gap:6,marginTop:4,justifyContent:'flex-end'}}>
                         <span style={{fontSize:10,padding:'2px 8px',borderRadius:3,background:o.status==='paid'?'rgba(74,222,128,.15)':'rgba(248,113,113,.15)',color:o.status==='paid'?'#4ade80':'#f87171',fontWeight:700}}>{o.status==='paid'?'✓ Payé':'En attente'}</span>
                         {o.pickup&&<span style={{fontSize:10,padding:'2px 8px',borderRadius:3,background:'rgba(139,92,246,.15)',color:'#a78bfa',fontWeight:700}}>🚗 Ramassage</span>}
+                        {o.stockNote&&<span title={o.stockNote==='ok'?'Stock du site baissé. Baisser aussi la quantité sur eBay.':o.stockNote} style={{fontSize:10,padding:'2px 8px',borderRadius:3,background:o.stockNote==='ok'?'rgba(74,222,128,.15)':'rgba(248,113,113,.15)',color:o.stockNote==='ok'?'#4ade80':'#f87171',fontWeight:700}}>{o.stockNote==='ok'?'📉 Stock site baissé':'⚠ '+o.stockNote.slice(0,60)}</span>}
                       </div>
                     </div>
                   </div>

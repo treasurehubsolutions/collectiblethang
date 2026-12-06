@@ -78,6 +78,13 @@ export default function ProductClient({ product: parent, variants = [] }) {
           {p.condition && <span style={{background:'rgba(74,222,128,.1)',color:'#4ade80',border:'1px solid rgba(74,222,128,.2)',padding:'3px 10px',borderRadius:4,fontSize:11,fontWeight:700}}>{p.condition}</span>}
         </div>
 
+        {String(p.ebay_id || '').startsWith('FFBACKFIRE_') && (
+          <div style={{marginBottom:16,padding:'10px 14px',borderRadius:6,background:'rgba(232,184,32,.08)',border:'1px solid rgba(232,184,32,.35)',color:'#e8b820',fontSize:13,fontWeight:700,lineHeight:1.5}}>
+            ⚠️ Free delivery doesn't apply to this product.<br/>
+            <span style={{color:'#c8c8d4',fontWeight:500}}>Shipping: CA$35 per vehicle, Canada and USA only (no Hawaii, Alaska, Puerto Rico, US territories or military addresses).</span>
+          </div>
+        )}
+
         {variants.length > 1 && (
           <div style={{marginBottom:14}}>
             <div style={{fontSize:11,color:m.color,textTransform:'uppercase',letterSpacing:'0.1em',fontWeight:700,marginBottom:8}}>You pick: {sel ? sel.label : ''}</div>

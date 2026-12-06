@@ -11,7 +11,14 @@ export async function GET(req) {
   const supabase = getAdminClient()
 
   if (action === 'list') {
-    const { data } = await supabase.from('products').select('*').order('created_at', { ascending: false })
+    // Supabase plafonne a 1000 lignes par requete : l'admin lit le catalogue par tranches de 500
+    // (500 pour que la reponse reste sous la limite de taille de Vercel). Ordre secondaire unique :
+    // sans lui, des produits crees au meme instant peuvent sauter d'une tranche a l'autre.
+    const from = Math.max(parseInt(searchParams.get('from')) || 0, 0)
+    const { data, error } = await supabase.from('products').select('*')
+      .order('created_at', { ascending: false }).order('id', { ascending: true })
+      .range(from, from + 499)
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     return NextResponse.json(data || [])
   }
 
@@ -27,6 +34,10 @@ export async function GET(req) {
       currency: s.currency?.toUpperCase(),
       status: s.payment_status,
       pickup: s.metadata?.pickup === 'true',
+      // Note ecrite par /api/stripe-webhook apres la baisse du stock (ok / SURVENTE / ERREUR) ; vide tant que le webhook n'est pas installe
+      stockNote: s.metadata?.stock_note || '',
+      // Adresse saisie au paiement (enregistree par /api/checkout dans les metadonnees Stripe)
+      shipTo: (() => { const brut = s.metadata?.customer || ''; try { const c = JSON.parse(brut || '{}'); return [c.name, c.address, c.city, c.province, c.postal, c.country].filter(Boolean).join(', ') } catch (e) { return brut } })(),
       items: s.line_items?.data?.map(i => ({ name: i.description, qty: i.quantity, price: (i.amount_total / 100).toFixed(2) })) || []
     }))
     return NextResponse.json(orders)
@@ -73,13 +84,40 @@ export async function GET(req) {
   return NextResponse.json([])
 }
 
+// 🔒 Liste blanche des colonnes que le formulaire admin peut ecrire (create / update).
+// Tout autre champ envoye (id, ebay_id, source, admin_price, admin_deleted, admin_oos, created_at...)
+// est ignore : un appel a l'API ne peut plus modifier des colonnes internes ni en inventer.
+const EDITABLE = ['title', 'description', 'price', 'currency', 'condition', 'category', 'stock', 'weight', 'release_date', 'photos', 'enabled']
+
+// Retourne { clean } ou { error } : garde seulement les champs permis, avec un type valide.
+function cleanProduct(product, isCreate) {
+  if (!product || typeof product !== 'object' || Array.isArray(product)) return { error: 'Produit invalide' }
+  const clean = {}
+  for (const k of EDITABLE) if (product[k] !== undefined) clean[k] = product[k]
+  if ('title' in clean && (typeof clean.title !== 'string' || !clean.title.trim() || clean.title.length > 300)) return { error: 'Titre invalide (1 a 300 caracteres)' }
+  if ('description' in clean && clean.description !== null && (typeof clean.description !== 'string' || clean.description.length > 200000)) return { error: 'Description invalide' }
+  if ('price' in clean && (typeof clean.price !== 'number' || !Number.isFinite(clean.price) || clean.price < 0 || clean.price > 100000)) return { error: 'Prix invalide' }
+  if ('stock' in clean && (!Number.isInteger(clean.stock) || clean.stock < 0 || clean.stock > 100000)) return { error: 'Stock invalide' }
+  if ('weight' in clean && clean.weight !== null && (!Number.isInteger(clean.weight) || clean.weight < 0 || clean.weight > 100000)) return { error: 'Poids invalide (grammes)' }
+  if ('currency' in clean && (typeof clean.currency !== 'string' || !/^[A-Z]{3}$/.test(clean.currency))) return { error: 'Devise invalide' }
+  for (const k of ['condition', 'category']) if (k in clean && clean[k] !== null && (typeof clean[k] !== 'string' || clean[k].length > 100)) return { error: k + ' invalide' }
+  if ('release_date' in clean && clean.release_date !== null && (typeof clean.release_date !== 'string' || isNaN(Date.parse(clean.release_date)))) return { error: 'Date de sortie invalide' }
+  if ('photos' in clean && (!Array.isArray(clean.photos) || clean.photos.length > 50 || !clean.photos.every(u => typeof u === 'string' && /^https?:\/\//.test(u)))) return { error: 'Photos invalides (liste d URL http(s))' }
+  if ('enabled' in clean && typeof clean.enabled !== 'boolean') return { error: 'Visibilite invalide' }
+  if (isCreate && (!('title' in clean) || !('price' in clean))) return { error: 'Titre et prix requis' }
+  return { clean }
+}
+
 export async function POST(req) {
   if (!isAdmin(req)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const body = await req.json()
-  const { action, id, product, enabled } = body
+  let body
+  try { body = await req.json() } catch (e) { return NextResponse.json({ error: 'JSON invalide' }, { status: 400 }) }
+  const { action, id, product, enabled } = body || {}
+  if (action !== 'create' && (id === undefined || id === null || id === '')) return NextResponse.json({ error: 'id requis' }, { status: 400 })
   const supabase = getAdminClient()
 
   if (action === 'toggle') {
+    if (typeof enabled !== 'boolean') return NextResponse.json({ ok: false, error: 'enabled doit etre vrai/faux' }, { status: 400 })
     // 🔒 Visible/masqué choisi dans l'admin : le sync eBay ne le change plus (admin_fields)
     const { data: cur } = await supabase.from('products').select('admin_fields').eq('id', id).single()
     const locked = new Set((cur && cur.admin_fields) || [])
@@ -95,22 +133,26 @@ export async function POST(req) {
   }
 
   if (action === 'create') {
-    const { data, error } = await supabase.from('products').insert({ ...product, source: 'manual', admin_created: true }).select().single()
+    const { clean, error: invalid } = cleanProduct(product, true)
+    if (invalid) return NextResponse.json({ error: invalid }, { status: 400 })
+    const { data, error } = await supabase.from('products').insert({ ...clean, source: 'manual', admin_created: true }).select().single()
     if (error) return NextResponse.json({ error: error.message })
     return NextResponse.json(data)
   }
 
   if (action === 'update') {
-    const updates = { ...product }
+    const { clean, error: invalid } = cleanProduct(product, false)
+    if (invalid) return NextResponse.json({ ok: false, error: invalid }, { status: 400 })
+    const updates = { ...clean }
     // Si le prix a changé, marquer admin_price pour protéger du sync eBay
-    if (product.price !== undefined) updates.admin_price = product.price
+    if (clean.price !== undefined) updates.admin_price = clean.price
     // 🔒 Champs modifiés dans l'admin : le sync eBay ne les écrase plus (liste admin_fields)
     const LOCKABLE = ['title', 'category', 'condition', 'weight', 'photos', 'description', 'stock', 'release_date', 'enabled']
     const { data: cur } = await supabase.from('products').select(LOCKABLE.join(',') + ', admin_fields').eq('id', id).single()
     if (cur) {
       const locked = new Set(cur.admin_fields || [])
       for (const k of LOCKABLE) {
-        if (product[k] !== undefined && JSON.stringify(product[k]) !== JSON.stringify(cur[k])) locked.add(k)
+        if (clean[k] !== undefined && JSON.stringify(clean[k]) !== JSON.stringify(cur[k])) locked.add(k)
       }
       // Précommande / stock changé à la main : on verrouille aussi la visibilité et le stock ensemble
       if (locked.has('stock') || locked.has('release_date')) { locked.add('stock'); locked.add('enabled') }
