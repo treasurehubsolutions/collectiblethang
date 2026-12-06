@@ -4,7 +4,7 @@ import { useCart } from './CartProvider'
 import { cleanTitle } from '../lib/seo'
 import { ebaySize } from '../lib/img'
 
-export default function ProductClient({ product: p }) {
+export default function ProductClient({ product: p, variants = [] }) {
   const { addItem } = useCart()
   const [mainImg, setMainImg] = useState(0)
   const [added, setAdded] = useState(false)
@@ -28,7 +28,11 @@ export default function ProductClient({ product: p }) {
   const photos = p.photos || []
   const altBase = cleanTitle(p.title, 110)
 
+  // Meme regle que le paiement : produit desactive ou sans stock = pas d'ajout au panier
+  const soldOut = p.enabled === false || (p.stock != null && p.stock <= 0)
+
   function handleAdd() {
+    if (soldOut) return
     addItem(p)
     setAdded(true)
     setTimeout(() => setAdded(false), 2000)
@@ -58,21 +62,33 @@ export default function ProductClient({ product: p }) {
       {/* Info */}
       <div>
         <div style={{fontSize:11,color:m.color,textTransform:'uppercase',letterSpacing:'0.1em',fontWeight:700,marginBottom:8}}>{p.category}</div>
-        <h1 style={{fontSize:'clamp(18px,2.5vw,26px)',fontWeight:800,lineHeight:1.3,marginBottom:16,color:'#fff'}}>{p.title}</h1>
+        <h1 style={{fontSize:'clamp(18px,2.5vw,26px)',fontWeight:800,lineHeight:1.3,marginBottom:16,color:'#fff'}}>{cleanTitle(p.title, 200) || p.title}</h1>
 
         <div style={{display:'flex',alignItems:'baseline',gap:12,marginBottom:20}}>
           <span style={{fontFamily:'Bebas Neue',fontSize:40,color:'#f0c030'}}>CA${p.price?.toFixed(2)}</span>
           {p.condition && <span style={{background:'rgba(74,222,128,.1)',color:'#4ade80',border:'1px solid rgba(74,222,128,.2)',padding:'3px 10px',borderRadius:4,fontSize:11,fontWeight:700}}>{p.condition}</span>}
         </div>
 
-        <button onClick={handleAdd}
-          style={{width:'100%',background:added?'#166534':'#cc1100',color:'#fff',border:'none',borderRadius:10,padding:'16px',fontWeight:800,fontSize:16,cursor:'pointer',marginBottom:12,transition:'background .3s'}}>
-          {added ? '✓ Added to cart!' : '🛒 Add to Cart'}
+        {variants.length > 1 && (
+          <div style={{marginBottom:14}}>
+            <label htmlFor="variant-select" style={{display:'block',fontSize:11,color:m.color,textTransform:'uppercase',letterSpacing:'0.1em',fontWeight:700,marginBottom:6}}>Choose your car</label>
+            <select id="variant-select" value={p.id} onChange={e => { window.location.href = `/product/${e.target.value}` }}
+              style={{width:'100%',background:'#0f0f1c',color:'#fff',border:`1px solid ${m.color}`,borderRadius:8,padding:'12px',fontSize:15,fontWeight:600}}>
+              {variants.map(v => (
+                <option key={v.id} value={v.id} disabled={v.soldOut && v.id !== p.id}>{v.label}{v.soldOut ? ' (sold out)' : ''}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        <button onClick={handleAdd} disabled={soldOut}
+          style={{width:'100%',background:soldOut?'#333':added?'#166534':'#cc1100',color:'#fff',border:'none',borderRadius:10,padding:'16px',fontWeight:800,fontSize:16,cursor:soldOut?'not-allowed':'pointer',marginBottom:12,transition:'background .3s'}}>
+          {soldOut ? 'Sold out' : added ? '✓ Added to cart!' : '🛒 Add to Cart'}
         </button>
 
         <div style={{background:'#0f0f1c',border:'1px solid #1c1c30',borderRadius:8,padding:'14px 16px'}}>
           <div style={{display:'flex',flexDirection:'column',gap:8}}>
-            {[['Condition', p.condition || 'N/A'],['Category', p.category],['Stock', `${p.stock} available`],['SKU', p.sku || p.id]].map(([k,v]) => (
+            {[['Condition', p.condition || 'N/A'],['Category', p.category],['Stock', soldOut ? 'Sold out' : `${p.stock} available`],['SKU', p.sku || p.id]].map(([k,v]) => (
               <div key={k} style={{display:'flex',justifyContent:'space-between',fontSize:12}}>
                 <span style={{color:'#555'}}>{k}</span>
                 <span style={{color:'#aaa',fontWeight:600}}>{v}</span>

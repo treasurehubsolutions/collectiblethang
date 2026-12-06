@@ -86,8 +86,18 @@ export default function HomeClient() {
           const pd = await pr.json()
           pinned = (pd.items || []).find(x => /backfire/i.test(x.title || '') && x.enabled !== false && (x.stock == null || x.stock > 0)) || null
         } catch(e) {}
-        const rest = (newData.items || []).filter(x => !pinned || x.id !== pinned.id)
-        setNewArrivals(pinned ? [pinned, ...rest].slice(0, 12) : rest)
+        // Produit epingle (demande d'Alex, 2026-12-05) : briquets Fast & Furious Backfire (menu deroulant), toujours en tete
+        // des nouveautes jusqu'a ecoulement : une seule carte = premiere variante encore en stock ; disparait quand tout est vendu
+        let ff = null
+        try {
+          const fr = await fetch('/api/products?search=' + encodeURIComponent('Fast & Furious Backfire') + '&sort=new&perPage=10')
+          const fd = await fr.json()
+          ff = (fd.items || []).filter(x => String(x.ebay_id || '').startsWith('FFBACKFIRE_') && x.enabled !== false && (x.stock == null || x.stock > 0))
+            .sort((a, b) => String(a.ebay_id).localeCompare(String(b.ebay_id)))[0] || null
+        } catch(e) {}
+        const pins = [ff, pinned].filter(Boolean)
+        const rest = (newData.items || []).filter(x => !pins.some(p => p.id === x.id) && !String(x.ebay_id || '').startsWith('FFBACKFIRE_'))
+        setNewArrivals([...pins, ...rest].slice(0, 12))
         setPopular(popData.items || [])
         setCategories(catData.categories || [])
       } catch(e) { console.error(e) }

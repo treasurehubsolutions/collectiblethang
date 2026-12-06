@@ -3,7 +3,7 @@ import { getProduct, getProducts, getCatMeta } from '../../../lib/products'
 import { notFound } from 'next/navigation'
 import ProductClient from '../../../components/ProductClient'
 import Link from 'next/link'
-import { guessBrand, feedCondition, fallbackDescription, cleanTitle } from '../../../lib/seo'
+import { guessBrand, feedCondition, fallbackDescription, cleanTitle, cleanDescription, isPresale } from '../../../lib/seo'
 import { BLOG_GUIDES } from '../../../lib/blog-guides'
 
 const BASE = 'https://theshelfcartel.com'
@@ -23,9 +23,18 @@ export async function generateMetadata({ params }) {
     const price = `CA$${Number(p.price).toFixed(2)}`
     const url = `${BASE}/product/${params.id}`
     const ct = cleanTitle(p.title, 150)
-    const plain = p.description ? String(p.description).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : ''
+    // cleanDescription retire le preambule eBay (« ? Welcome to The Shelf Cartel! ... just for you! ») qui occupait toute la meta
+    const plain = p.description ? cleanDescription(String(p.description).replace(/<[^>]*>/g, ' ')) : ''
     const tail = plain ? plain.slice(0, 120) : `${feedCondition(p) === 'used' ? 'Pre-owned' : 'New'} ${p.category || 'collectible'} shipped from Quebec to Canada and the USA.`
-    const desc = `Buy ${ct} for ${price}. ${tail} Shop at The Shelf Cartel.`.replace(/\s+/g, ' ').slice(0, 300)
+    // Meta description <= 160 car. (Google coupe au-dela) : on garde la phrase d'achat, puis on tronque a un mot entier
+    const full = `Buy ${ct} for ${price}. ${tail} Shop at The Shelf Cartel.`.replace(/\s+/g, ' ').trim()
+    let desc = full
+    if (full.length > 160) {
+      const head = `Buy ${ct} for ${price}. ${tail}`.replace(/\s+/g, ' ').trim()
+      const cut = head.slice(0, 157)
+      const sp = cut.lastIndexOf(' ')
+      desc = (sp > 100 ? cut.slice(0, sp) : cut).replace(/[\s,;:\-–|]+$/, '') + '...'
+    }
     return {
       title: `${shortTitle(ct)} | The Shelf Cartel`,
       description: desc,
@@ -59,7 +68,20 @@ export default async function ProductPage({ params }) {
   if (!p) notFound()
 
   const meta = getCatMeta(p.category)
-  const desc = p.description && String(p.description).trim() ? p.description : fallbackDescription(p)
+  // Briquets Fast & Furious Backfire : 4 fiches (1 par auto) reliees par un menu deroulant
+  let variants = []
+  if (String(p.ebay_id || '').startsWith('FFBACKFIRE_')) {
+    try {
+      const { items } = await getProducts({ search: 'Fast & Furious Backfire', perPage: 20 })
+      variants = (items || []).filter(v => String(v.ebay_id || '').startsWith('FFBACKFIRE_'))
+      if (!variants.some(v => v.id === p.id)) variants.push(p)
+      variants.sort((a, b) => String(a.ebay_id).localeCompare(String(b.ebay_id)))
+      variants = variants.map(v => ({ id: v.id, label: v.variant_label || String(v.ebay_id).replace(/^FFBACKFIRE_\d*_?/, '').replace(/-/g, ' '), soldOut: v.enabled === false || (v.stock != null && v.stock <= 0) }))
+    } catch(e) { variants = [] }
+  }
+  // Texte affiche (rendu en texte par React, sans HTML) : sans balises ni preambule eBay (« ? Welcome ... discounts up to 70% off »,
+  // reserve aux abonnes eBay) ni blocs douane/port propres a eBay ; repli sur la description generee si rien ne reste
+  const desc = (p.description ? cleanDescription(String(p.description).replace(/<[^>]*>/g, ' ')) : '') || fallbackDescription(p)
   const brandName = guessBrand(p.title, p.category)
   let related = []
   try {
@@ -67,11 +89,12 @@ export default async function ProductPage({ params }) {
     related = (items||[]).filter(r=>r.id!==p.id).slice(0,5)
   } catch(e) {}
 
-  const availability = p.out_of_stock ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'
-  const cond = String(p.condition || '')
-  const itemCondition = /new|sealed|mint/i.test(cond) ? 'https://schema.org/NewCondition'
-    : /used|pre-owned|loose|good|fair/i.test(cond) ? 'https://schema.org/UsedCondition'
-    : feedCondition(p) === 'used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition'
+  // Epuise ou desactive : meme regle que le bouton d'achat et que le paiement
+  const soldOut = p.out_of_stock || p.enabled === false || (p.stock != null && p.stock <= 0)
+  const availability = soldOut ? 'https://schema.org/OutOfStock'
+    : isPresale(p) ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock'
+  // Meme regle que le flux Google Merchant, pour que la fiche et le flux concordent
+  const itemCondition = feedCondition(p) === 'used' ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition'
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -119,7 +142,7 @@ export default async function ProductPage({ params }) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c') }}
       />
       <nav aria-label="Breadcrumb" style={{fontSize:12,color:'#9a9aa8',marginBottom:20,display:'flex',alignItems:'center',gap:6,flexWrap:'wrap'}}>
         <Link href="/" style={{color:'#9a9aa8',textDecoration:'none'}}>Home</Link>
@@ -133,7 +156,7 @@ export default async function ProductPage({ params }) {
           PRE-SALE &middot; Releases {new Date(p.release_date + 'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})}
         </div>
       )}
-      <ProductClient product={{...p, description: desc}}/>
+      <ProductClient product={{...p, description: desc}} variants={variants}/>
       {related.length>0 && (
         <section aria-labelledby="related-heading" style={{marginTop:48}}>
           <h2 id="related-heading" style={{fontFamily:'Bebas Neue',fontSize:22,letterSpacing:2,color:'#fff',borderBottom:`2px solid ${meta.color}`,paddingBottom:6,marginBottom:16,display:'inline-block'}}>
