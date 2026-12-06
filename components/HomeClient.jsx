@@ -87,13 +87,12 @@ export default function HomeClient() {
           pinned = (pd.items || []).find(x => /backfire/i.test(x.title || '') && x.enabled !== false && (x.stock == null || x.stock > 0)) || null
         } catch(e) {}
         // Produit epingle (demande d'Alex, 2026-12-05) : briquets Fast & Furious Backfire (menu deroulant), toujours en tete
-        // des nouveautes jusqu'a ecoulement : une seule carte = premiere variante encore en stock ; disparait quand tout est vendu
+        // des nouveautes jusqu'a ecoulement : une seule carte = le listing You Pick (FFBACKFIRE_0)
         let ff = null
         try {
           const fr = await fetch('/api/products?search=' + encodeURIComponent('Fast & Furious Backfire') + '&sort=new&perPage=10')
           const fd = await fr.json()
-          ff = (fd.items || []).filter(x => String(x.ebay_id || '').startsWith('FFBACKFIRE_') && x.enabled !== false && (x.stock == null || x.stock > 0))
-            .sort((a, b) => String(a.ebay_id).localeCompare(String(b.ebay_id)))[0] || null
+          ff = (fd.items || []).find(x => String(x.ebay_id || '').startsWith('FFBACKFIRE_0') && x.enabled !== false && (x.stock == null || x.stock > 0)) || null
         } catch(e) {}
         const pins = [ff, pinned].filter(Boolean)
         const rest = (newData.items || []).filter(x => !pins.some(p => p.id === x.id) && !String(x.ebay_id || '').startsWith('FFBACKFIRE_'))

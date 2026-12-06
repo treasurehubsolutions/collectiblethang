@@ -1,4 +1,5 @@
 // Usage (dans cmd, depuis D:\collectiblethang) :  node ajouter-ff-backfire.js
+// UN SEUL listing « You Pick » (FFBACKFIRE_0, visible sur le site) + 4 variantes cachees (photos null) achetees via le menu a vignettes.
 // Ajoute 4 produits sur le site (Supabase), 1 par auto, relies par un menu deroulant (ebay_id FFBACKFIRE_*).
 // admin_created: true  =>  sync-ebay.js ne les touche JAMAIS (ni prix, ni stock, ni desactivation).
 // Photos : drafts\ff-backfire (00-cover = couverture, 01-lineup = 2e photo, puis les photos de l'auto, puis les photos de groupe)
@@ -49,41 +50,60 @@ Ships from Quebec to Canada and the USA, carefully packed so the gift box arrive
 Keywords: torch lighter, jet lighter, car lighter, Fast and Furious, Fast & Furious, ${c.name}, ${c.color.toLowerCase()} ${c.name}, Supra, Eclipse, Skyline R34, GT-R, S2000, NOS, nitro, keychain lighter, gift for car lovers, unique gift for him, collectible, JDM, gift box, diecast`
 }
 
-async function upload(f) {
+async function upload(f, tag) {
   const ext = path.extname(f).toLowerCase(), type = ext === '.png' ? 'image/png' : 'image/jpeg'
-  const name = `${Date.now()}-${Math.random().toString(36).slice(2)}${ext}`
+  const name = `${tag ? 'ffbf-' + tag + '-' : 'ffbf-common-'}${Date.now()}-${Math.random().toString(36).slice(2)}${ext}`
   const { error } = await sb.storage.from('product-images').upload(name, fs.readFileSync(path.join(dir, f)), { contentType: type })
   if (error) throw new Error('Erreur photo ' + f + ' : ' + error.message)
   console.log('Photo OK', f)
   return sb.storage.from('product-images').getPublicUrl(name).data.publicUrl
 }
 
+const PARENT = 'FFBACKFIRE_0_You-Pick'
+const parentTitle = 'Fast & Furious Backfire Torch Lighter Keychain - You Pick: Supra, Eclipse, Skyline R34, S2000'
+function parentDescription() {
+  const intro = `You pick! Choose your car in the menu: Toyota Supra orange, Mitsubishi Eclipse green, Nissan Skyline GT-R R34 silver (minor windshield defect, lower price) or Honda S2000 pink. Only 1 of each is available.`
+  return intro + '\n' + CARS.map(c => c.history).join('\n') + '\n' + description(CARS[0]).split('\n').slice(2).join('\n').replace(`${CARS[0].color} ${CARS[0].name} lighter`, 'Lighter: the car you pick')
+}
+
 ;(async () => {
-  const ex = await sb.from('products').select('id,ebay_id').like('ebay_id', 'FFBACKFIRE_%')
+  const ex = await sb.from('products').select('id,ebay_id,photos,stock,enabled').like('ebay_id', 'FFBACKFIRE_%')
   if (ex.error) { console.log('Erreur:', ex.error.message); process.exitCode = 1; return }
-  const done = new Set((ex.data || []).map(x => x.ebay_id))
-  const files = fs.readdirSync(dir).sort()
-  const cover = [], group = []
-  if (CARS.some(c => !done.has(c.id))) {
-    for (const f of ['00-cover.png', '01-lineup.png']) cover.push(await upload(f))
-    for (const f of files.filter(f => f.startsWith('group-'))) group.push(await upload(f))
+  const byId = Object.fromEntries((ex.data || []).map(x => [x.ebay_id, x]))
+  const parent = byId[PARENT]
+  // 1) Photos : envoyees une seule fois (noms marques ffbf-<auto>- pour que la page sache quelle photo va avec quelle auto)
+  let photos = parent && Array.isArray(parent.photos) && parent.photos.some(u => /ffbf-supra-/.test(u)) ? parent.photos : null
+  if (!photos) {
+    const files = fs.readdirSync(dir).sort()
+    photos = []
+    for (const f of ['00-cover.png', '01-lineup.png']) photos.push(await upload(f))
+    for (const c of CARS) for (const f of files.filter(f => f.startsWith(c.file + '-'))) photos.push(await upload(f, c.file))
+    for (const f of files.filter(f => f.startsWith('group-'))) photos.push(await upload(f))
   }
+  // 2) Le listing visible (You Pick) : stock = nombre d'autos encore a vendre (0 = le listing disparait du site et de l'accueil)
+  const left = CARS.filter(c => !byId[c.id] || (byId[c.id].stock > 0 && byId[c.id].enabled !== false)).length
+  const prow = { title: parentTitle, description: parentDescription(), price: PRICE, currency: 'CAD', condition: 'Brand New',
+    category: 'Diecast & Scale Models', stock: left, weight: 900, photos, enabled: true, source: 'manual', admin_created: true }
+  if (parent) {
+    const { error } = await sb.from('products').update(prow).eq('ebay_id', PARENT)
+    if (error) { console.log('Erreur listing:', error.message); process.exitCode = 1; return }
+    console.log('LISTING YOU PICK MIS A JOUR, id =', parent.id, '- autos restantes :', left)
+  } else {
+    const { data, error } = await sb.from('products').insert({ ebay_id: PARENT, ...prow }).select().single()
+    if (error) { console.log('Erreur listing:', error.message); process.exitCode = 1; return }
+    console.log('LISTING YOU PICK AJOUTE, id =', data.id)
+  }
+  // 3) Les 4 autos : achetables par le menu, mais cachees des listes du site (photos = null)
   for (const c of CARS) {
-    if (done.has(c.id)) {
-      // Deja cree : on met seulement a jour le prix et la description (photos et stock intacts)
-      const { error: eu } = await sb.from('products').update({ title: title(c), description: description(c), price: c.price || PRICE }).eq('ebay_id', c.id)
-      console.log(eu ? 'Erreur mise a jour ' + c.id + ' : ' + eu.message : 'MIS A JOUR (prix ' + (c.price || PRICE) + ' CAD) : ' + c.id)
-      continue
+    const row = { title: title(c), description: description(c), price: c.price || PRICE, photos: null }
+    if (byId[c.id]) {
+      const { error } = await sb.from('products').update(row).eq('ebay_id', c.id)
+      console.log(error ? 'Erreur ' + c.id + ' : ' + error.message : 'VARIANTE MISE A JOUR (' + row.price + ' CAD) : ' + c.id)
+    } else {
+      const { error } = await sb.from('products').insert({ ebay_id: c.id, ...row, currency: 'CAD', condition: 'Brand New', category: 'Diecast & Scale Models',
+        stock: STOCK, weight: 900, release_date: null, enabled: true, source: 'manual', admin_created: true })
+      console.log(error ? 'Erreur ' + c.id + ' : ' + error.message : 'VARIANTE AJOUTEE (' + row.price + ' CAD) : ' + c.id)
     }
-    const own = []
-    for (const f of files.filter(f => f.startsWith(c.file + '-'))) own.push(await upload(f))
-    const { data, error } = await sb.from('products').insert({
-      ebay_id: c.id, title: title(c), description: description(c), price: c.price || PRICE, currency: 'CAD',
-      condition: 'Brand New', category: 'Diecast & Scale Models', stock: STOCK, weight: 900, release_date: null,
-      photos: [...cover, ...own, ...group], enabled: true, source: 'manual', admin_created: true
-    }).select().single()
-    if (error) { console.log('Erreur produit', c.id, ':', error.message); process.exitCode = 1; return }
-    console.log('PRODUIT AJOUTE, id =', data.id, '-', data.title, '-', data.price, 'CAD')
   }
-  console.log('Termine. Les 4 fiches sont protegees de la synchro eBay (admin_created).')
+  console.log('Termine. 1 seul listing visible, 4 autos au choix. Tout est protege de la synchro eBay (admin_created).')
 })()

@@ -4,10 +4,19 @@ import { useCart } from './CartProvider'
 import { cleanTitle } from '../lib/seo'
 import { ebaySize } from '../lib/img'
 
-export default function ProductClient({ product: p, variants = [] }) {
+export default function ProductClient({ product: parent, variants = [] }) {
   const { addItem } = useCart()
   const [mainImg, setMainImg] = useState(0)
   const [added, setAdded] = useState(false)
+  // « You Pick » (briquets Fast & Furious Backfire) : la vignette choisie remplace prix, stock, titre, photos et ce qui va au panier
+  const allPhotos = parent.photos || []
+  const firstFree = variants.findIndex(v => !v.soldOut)
+  const [pick, setPick] = useState(firstFree >= 0 ? firstFree : 0)
+  const sel = variants.length ? variants[pick] : null
+  const carPhotos = k => allPhotos.filter(u => u.includes(`ffbf-${k}-`))
+  const commonPhotos = allPhotos.filter(u => !/ffbf-(supra|eclipse|skyline|s2000)-/.test(u))
+  const p = sel ? { ...parent, ...sel, photos: [...carPhotos(sel.key), ...commonPhotos] } : parent
+  function choose(i) { setPick(i); setMainImg(0); setAdded(false) }
 
   const CAT_META = {
     'Hot Wheels':{emoji:'🚗',color:'#e8272a'},
@@ -29,7 +38,7 @@ export default function ProductClient({ product: p, variants = [] }) {
   const altBase = cleanTitle(p.title, 110)
 
   // Meme regle que le paiement : produit desactive ou sans stock = pas d'ajout au panier
-  const soldOut = p.enabled === false || (p.stock != null && p.stock <= 0)
+  const soldOut = (variants.length && firstFree < 0) || p.enabled === false || (p.stock != null && p.stock <= 0)
 
   function handleAdd() {
     if (soldOut) return
@@ -71,13 +80,22 @@ export default function ProductClient({ product: p, variants = [] }) {
 
         {variants.length > 1 && (
           <div style={{marginBottom:14}}>
-            <label htmlFor="variant-select" style={{display:'block',fontSize:11,color:m.color,textTransform:'uppercase',letterSpacing:'0.1em',fontWeight:700,marginBottom:6}}>Choose your car</label>
-            <select id="variant-select" value={p.id} onChange={e => { window.location.href = `/product/${e.target.value}` }}
-              style={{width:'100%',background:'#0f0f1c',color:'#fff',border:`1px solid ${m.color}`,borderRadius:8,padding:'12px',fontSize:15,fontWeight:600}}>
-              {variants.map(v => (
-                <option key={v.id} value={v.id} disabled={v.soldOut && v.id !== p.id}>{v.label}{v.soldOut ? ' (sold out)' : ''}</option>
-              ))}
-            </select>
+            <div style={{fontSize:11,color:m.color,textTransform:'uppercase',letterSpacing:'0.1em',fontWeight:700,marginBottom:8}}>You pick: {sel ? sel.label : ''}</div>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:8}}>
+              {variants.map((v, i) => {
+                const th = carPhotos(v.key)[0]
+                return (
+                  <button key={v.id} type="button" onClick={() => !v.soldOut && choose(i)} disabled={v.soldOut} aria-pressed={i === pick} title={v.label + (v.soldOut ? ' (sold out)' : '')}
+                    style={{background:'#0f0f1c',border:`2px solid ${i === pick ? m.color : '#1c1c30'}`,borderRadius:8,padding:4,cursor:v.soldOut?'not-allowed':'pointer',opacity:v.soldOut?0.4:1,textAlign:'center'}}>
+                    <div style={{aspectRatio:'1',background:'#07070f',borderRadius:6,overflow:'hidden',marginBottom:4}}>
+                      {th && <img src={th} alt={v.label} width={80} height={80} loading="lazy" style={{width:'100%',height:'100%',objectFit:'cover'}}/>}
+                    </div>
+                    <div style={{fontSize:10,color:'#ddd',lineHeight:1.2}}>{v.label}</div>
+                    <div style={{fontSize:10,color:'#f0c030',fontWeight:700}}>{v.soldOut ? 'Sold out' : `CA$${Number(v.price).toFixed(2)}`}</div>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         )}
 

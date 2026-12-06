@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { getProduct, getProducts, getCatMeta } from '../../../lib/products'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
+import { supabase } from '../../../lib/supabase'
 import ProductClient from '../../../components/ProductClient'
 import Link from 'next/link'
 import { guessBrand, feedCondition, fallbackDescription, cleanTitle, cleanDescription, isPresale } from '../../../lib/seo'
@@ -68,16 +69,22 @@ export default async function ProductPage({ params }) {
   if (!p) notFound()
 
   const meta = getCatMeta(p.category)
-  // Briquets Fast & Furious Backfire : 4 fiches (1 par auto) reliees par un menu deroulant
+  // Briquets Fast & Furious Backfire « You Pick » : 1 listing visible (FFBACKFIRE_0) + 4 autos cachees choisies par vignettes
   let variants = []
-  if (String(p.ebay_id || '').startsWith('FFBACKFIRE_')) {
+  const ffId = String(p.ebay_id || '')
+  if (ffId.startsWith('FFBACKFIRE_')) {
     try {
-      const { items } = await getProducts({ search: 'Fast & Furious Backfire', perPage: 20 })
-      variants = (items || []).filter(v => String(v.ebay_id || '').startsWith('FFBACKFIRE_'))
-      if (!variants.some(v => v.id === p.id)) variants.push(p)
-      variants.sort((a, b) => String(a.ebay_id).localeCompare(String(b.ebay_id)))
-      variants = variants.map(v => ({ id: v.id, label: v.variant_label || String(v.ebay_id).replace(/^FFBACKFIRE_\d*_?/, '').replace(/-/g, ' '), soldOut: v.enabled === false || (v.stock != null && v.stock <= 0) }))
-    } catch(e) { variants = [] }
+      const { data } = await supabase.from('products').select('id,ebay_id,title,price,currency,stock,enabled,condition,category,description').like('ebay_id', 'FFBACKFIRE_%')
+      const parent = (data || []).find(v => v.ebay_id.startsWith('FFBACKFIRE_0'))
+      if (!ffId.startsWith('FFBACKFIRE_0') && parent) redirect(`/product/${parent.id}`)
+      const KEYS = ['supra', 'eclipse', 'skyline', 's2000']
+      variants = (data || []).filter(v => !v.ebay_id.startsWith('FFBACKFIRE_0'))
+        .sort((a, b) => a.ebay_id.localeCompare(b.ebay_id))
+        .map(v => ({ ...v, description: v.description ? cleanDescription(String(v.description)) : '',
+          key: KEYS.find(k => v.ebay_id.toLowerCase().includes(k)) || '',
+          label: v.ebay_id.replace(/^FFBACKFIRE_\d+_/, '').replace(/-/g, ' '),
+          soldOut: v.enabled === false || (v.stock != null && v.stock <= 0) }))
+    } catch(e) { if (e && e.digest && String(e.digest).startsWith('NEXT_REDIRECT')) throw e; variants = [] }
   }
   // Texte affiche (rendu en texte par React, sans HTML) : sans balises ni preambule eBay (« ? Welcome ... discounts up to 70% off »,
   // reserve aux abonnes eBay) ni blocs douane/port propres a eBay ; repli sur la description generee si rien ne reste
