@@ -11,8 +11,10 @@ export default function ProductClient({ product: parent, variants = [] }) {
   // « You Pick » (briquets Fast & Furious Backfire) : la vignette choisie remplace prix, stock, titre, photos et ce qui va au panier
   const allPhotos = parent.photos || []
   const firstFree = variants.findIndex(v => !v.soldOut)
-  const [pick, setPick] = useState(firstFree >= 0 ? firstFree : 0)
-  const sel = variants.length ? variants[pick] : null
+  // Aucun choix au depart : le client doit choisir son style avant d'ajouter au panier
+  const [pick, setPick] = useState(variants.length === 1 ? 0 : null)
+  const sel = variants.length && pick != null ? variants[pick] : null
+  const mustPick = variants.length > 1 && !sel
   const carPhotos = k => allPhotos.filter(u => u.includes(`ffbf-${k}-`))
   const commonPhotos = allPhotos.filter(u => !/ffbf-(supra|eclipse|skyline|s2000)-/.test(u))
   const p = sel ? { ...parent, ...sel, photos: [...carPhotos(sel.key), ...commonPhotos] } : parent
@@ -41,7 +43,7 @@ export default function ProductClient({ product: parent, variants = [] }) {
   const soldOut = (variants.length && firstFree < 0) || p.enabled === false || (p.stock != null && p.stock <= 0)
 
   function handleAdd() {
-    if (soldOut) return
+    if (soldOut || mustPick) return
     addItem(p)
     setAdded(true)
     setTimeout(() => setAdded(false), 2000)
@@ -74,7 +76,7 @@ export default function ProductClient({ product: parent, variants = [] }) {
         <h1 style={{fontSize:'clamp(18px,2.5vw,26px)',fontWeight:800,lineHeight:1.3,marginBottom:16,color:'#fff'}}>{cleanTitle(p.title, 200) || p.title}</h1>
 
         <div style={{display:'flex',alignItems:'baseline',gap:12,marginBottom:20}}>
-          <span style={{fontFamily:'Bebas Neue',fontSize:40,color:'#f0c030'}}>CA${p.price?.toFixed(2)}</span>
+          <span style={{fontFamily:'Bebas Neue',fontSize:40,color:'#f0c030'}}>{mustPick ? `From CA$${Math.min(...variants.filter(v => !v.soldOut).map(v => Number(v.price)).concat([Number(p.price)])).toFixed(2)}` : `CA$${p.price?.toFixed(2)}`}</span>
           {p.condition && <span style={{background:'rgba(74,222,128,.1)',color:'#4ade80',border:'1px solid rgba(74,222,128,.2)',padding:'3px 10px',borderRadius:4,fontSize:11,fontWeight:700}}>{p.condition}</span>}
         </div>
 
@@ -87,7 +89,14 @@ export default function ProductClient({ product: parent, variants = [] }) {
 
         {variants.length > 1 && (
           <div style={{marginBottom:14}}>
-            <div style={{fontSize:11,color:m.color,textTransform:'uppercase',letterSpacing:'0.1em',fontWeight:700,marginBottom:8}}>You pick: {sel ? sel.label : ''}</div>
+            <div style={{fontFamily:'Bebas Neue',fontSize:24,letterSpacing:1.5,color:'#e8b820',marginBottom:8}}>Pick your style{sel ? ` : ${sel.label}` : ''}</div>
+            <select value={pick == null ? '' : String(pick)} onChange={e => e.target.value !== '' && choose(Number(e.target.value))}
+              style={{width:'100%',background:'#0f0f1c',color:'#fff',border:`2px solid ${sel ? '#e8b820' : '#cc1100'}`,borderRadius:8,padding:'12px 10px',fontSize:15,fontWeight:700,marginBottom:10,cursor:'pointer'}}>
+              <option value="">▼ Pick your style</option>
+              {variants.map((v, i) => (
+                <option key={v.id} value={String(i)} disabled={v.soldOut}>{v.label} - {v.soldOut ? 'Sold out' : `CA$${Number(v.price).toFixed(2)}`}</option>
+              ))}
+            </select>
             <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:8}}>
               {variants.map((v, i) => {
                 const th = carPhotos(v.key)[0]
@@ -106,9 +115,9 @@ export default function ProductClient({ product: parent, variants = [] }) {
           </div>
         )}
 
-        <button onClick={handleAdd} disabled={soldOut}
-          style={{width:'100%',background:soldOut?'#333':added?'#166534':'#cc1100',color:'#fff',border:'none',borderRadius:10,padding:'16px',fontWeight:800,fontSize:16,cursor:soldOut?'not-allowed':'pointer',marginBottom:12,transition:'background .3s'}}>
-          {soldOut ? 'Sold out' : added ? '✓ Added to cart!' : '🛒 Add to Cart'}
+        <button onClick={handleAdd} disabled={soldOut || mustPick}
+          style={{width:'100%',background:soldOut?'#333':mustPick?'#2a2a3a':added?'#166534':'#cc1100',color:'#fff',border:mustPick?'2px dashed #e8b820':'none',borderRadius:10,padding:'16px',fontWeight:800,fontSize:16,cursor:(soldOut||mustPick)?'not-allowed':'pointer',marginBottom:12,transition:'background .3s'}}>
+          {soldOut ? 'Sold out' : mustPick ? '👆 Pick your style first' : added ? `✓ ${sel ? sel.label : 'Item'} added to cart!` : `🛒 Add ${sel ? sel.label : ''} to Cart`.replace('  ', ' ')}
         </button>
 
         <div style={{background:'#0f0f1c',border:'1px solid #1c1c30',borderRadius:8,padding:'14px 16px'}}>
