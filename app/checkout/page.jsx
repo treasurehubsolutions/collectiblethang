@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useCart } from '../../components/CartProvider'
 import { useLang } from '../../components/LangProvider'
 import Link from 'next/link'
+import { freeShippingSubtotal } from '../../lib/shipping'
 
 const CA_PROVINCES = [
   ['QC','Québec'],['ON','Ontario'],['BC','British Columbia'],['AB','Alberta'],
@@ -47,8 +48,10 @@ export default function CheckoutPage() {
 
   const totalValue = subtotal ?? items.reduce((a,i) => a + i.price * i.qty, 0)
   const discountedValue = totalValue - (promoDiscount || 0)
-  // Livraison gratuite au Canada seulement (ordre d'Alex, 2026-12-04)
-  const freeShip = country === 'CA' && discountedValue >= 150
+  // Livraison gratuite : decidee par le serveur (/api/shipping). Au Canada seulement, et seuls les articles
+  // de moins de 150 $ (pas les Brick Shop) comptent pour le seuil (ordre d'Alex, 2026-12-06)
+  const freeShip = country === 'CA' && selectedRate?.service === 'free'
+  const freeBase = freeShippingSubtotal(items)
   const shippingCost = freeShip ? 0 : (selectedRate ? parseFloat(selectedRate.amount) : null)
   const grandTotal = discountedValue + (shippingCost || 0)
 
@@ -270,8 +273,8 @@ export default function CheckoutPage() {
                   {shippingCost===null ? '—' : shippingCost===0 ? t('GRATUIT', 'FREE') : `CA$${shippingCost.toFixed(2)}`}
                 </span>
               </div>
-              {country === 'CA' && !freeShip && (
-                <div style={{fontSize:10,color:'#9a9aa8',textAlign:'right'}}>{t(`Ajoutez CA$${(150-discountedValue).toFixed(2)} pour la livraison gratuite`, `Add CA$${(150-discountedValue).toFixed(2)} more for free shipping`)}</div>
+              {country === 'CA' && !freeShip && freeBase < 150 && (
+                <div style={{fontSize:10,color:'#9a9aa8',textAlign:'right'}}>{t(`Ajoutez CA$${(150-freeBase).toFixed(2)} pour la livraison gratuite`, `Add CA$${(150-freeBase).toFixed(2)} more for free shipping`)}</div>
               )}
               <div style={{borderTop:'1px solid #1c1c30',paddingTop:8,display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
                 <span style={{fontWeight:700,color:'#eee'}}>Total</span>

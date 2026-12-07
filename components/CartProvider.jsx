@@ -1,7 +1,7 @@
 'use client'
 import { createContext, useContext, useState, useEffect } from 'react'
 import { useLang } from './LangProvider'
-import { FREE_SHIPPING_MIN_CAD } from '../lib/shipping'
+import { FREE_SHIPPING_MIN_CAD, freeShippingSubtotal } from '../lib/shipping'
 
 const CartCtx = createContext({ items: [], total: 0, promoDiscount: 0, addItem: () => {}, removeItem: () => {}, clearCart: () => {} })
 export function useCart() { return useContext(CartCtx) }
@@ -93,6 +93,8 @@ export default function CartProvider({ children }) {
   const subtotal = items.reduce((a, i) => a + i.price * i.qty, 0)
   const promoDiscount = calcPromo(items)
   const total = Math.max(0, subtotal - promoDiscount)
+  // Seuil de livraison gratuite : articles de moins de 150 $ seulement, sans Brick Shop (ordre d'Alex, 2026-12-06)
+  const freeBase = freeShippingSubtotal(items)
 
   // Compte combien d'items éligibles sont dans le panier
   const eligibleCount = items.reduce((a, i) =>
@@ -182,12 +184,12 @@ export default function CartProvider({ children }) {
                     <span style={{ fontFamily: 'Bebas Neue', fontSize: 22, color: '#c9a227' }}>CA${total.toFixed(2)}</span>
                   </div>
                   {/* Meme seuil que FREE_SHIPPING_MIN_CAD (lib/shipping.js) ; calcule apres promo pour ne jamais sur-promettre */}
-                  <div style={{ marginBottom: 12, fontSize: 12, color: total >= FREE_SHIPPING_MIN_CAD ? '#4ade80' : '#a0a0ae' }}>
-                    {total >= FREE_SHIPPING_MIN_CAD
+                  <div style={{ marginBottom: 12, fontSize: 12, color: freeBase >= FREE_SHIPPING_MIN_CAD ? '#4ade80' : '#a0a0ae' }}>
+                    {freeBase >= FREE_SHIPPING_MIN_CAD
                       ? (fr ? '🚚 Livraison gratuite au Canada !' : '🚚 Free shipping in Canada!')
                       : (fr
-                        ? `🚚 Plus que CA$${(FREE_SHIPPING_MIN_CAD - total).toFixed(2)} pour la livraison gratuite au Canada`
-                        : `🚚 CA$${(FREE_SHIPPING_MIN_CAD - total).toFixed(2)} away from free shipping in Canada`)}
+                        ? `🚚 Plus que CA$${(FREE_SHIPPING_MIN_CAD - freeBase).toFixed(2)} pour la livraison gratuite au Canada`
+                        : `🚚 CA$${(FREE_SHIPPING_MIN_CAD - freeBase).toFixed(2)} away from free shipping in Canada`)}
                   </div>
                   <div style={{ background: '#1a1200', border: '1px solid #c9a227', borderRadius: 6, padding: '8px 12px', marginBottom: 12, display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <span style={{ fontSize: 13, flexShrink: 0 }}>⚠️</span>

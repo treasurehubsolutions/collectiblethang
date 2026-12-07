@@ -1,4 +1,4 @@
-import { FREE_SHIPPING_MIN_CAD, FALLBACK_RATE_CAD, canadaCartRate, usCartRate, isBlockedDestination, BLOCKED_MESSAGE, FLAT_BACKFIRE_CAD, FLAT_ONLY_MESSAGE, isFlatBackfire, flatRateFor, isOversize, oversizeMessage } from '../../../lib/shipping'
+import { FREE_SHIPPING_MIN_CAD, FALLBACK_RATE_CAD, canadaCartRate, usCartRate, isBlockedDestination, BLOCKED_MESSAGE, FLAT_BACKFIRE_CAD, FLAT_ONLY_MESSAGE, isFlatBackfire, flatRateFor, isOversize, oversizeMessage, countsForFreeShipping, freeShippingSubtotal } from '../../../lib/shipping'
 
 let FLAT_ADD = 0 // montant fixe Backfire ajoute au tarif calcule (par requete)
 function one(amount, days) {
@@ -35,11 +35,14 @@ export async function POST(req) {
     items.length = 0; items.push(...rest)
   }
 
-  const subtotal = items.reduce((a, i) => a + i.price * i.qty, 0)
-  // Livraison gratuite au Canada seulement (ordre d'Alex, 2026-12-04)
-  if (toCountry === 'CA' && subtotal >= FREE_SHIPPING_MIN_CAD) {
-    if (FLAT_ADD > 0) return one(0, '5-14 business days')
-    return Response.json({ rates: [{ name: '🎉 Free Shipping', amount: '0.00', service: 'free', days: '' }], free: true })
+  // Livraison gratuite au Canada seulement, calculee sur les petits articles (< 150 $, pas Brick Shop) - 2026-12-06
+  if (toCountry === 'CA' && freeShippingSubtotal(items) >= FREE_SHIPPING_MIN_CAD) {
+    const paid = items.filter(i => !countsForFreeShipping(i))
+    if (!paid.length) {
+      if (FLAT_ADD > 0) return one(0, '5-14 business days')
+      return Response.json({ rates: [{ name: '🎉 Free Shipping', amount: '0.00', service: 'free', days: '' }], free: true })
+    }
+    items.length = 0; items.push(...paid)
   }
 
   // Canada : table eBay "rate a 14" + 3 $ (lib/shipping.js) ; repli 24.99 si aucune ligne ne correspond
