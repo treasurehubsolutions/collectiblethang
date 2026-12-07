@@ -1,4 +1,4 @@
-import { FREE_SHIPPING_MIN_CAD, FALLBACK_RATE_CAD, canadaCartRate, usCartRate, isBlockedDestination, BLOCKED_MESSAGE, FLAT_BACKFIRE_CAD, FLAT_ONLY_MESSAGE, isFlatBackfire, isOversize, oversizeMessage } from '../../../lib/shipping'
+import { FREE_SHIPPING_MIN_CAD, FALLBACK_RATE_CAD, canadaCartRate, usCartRate, isBlockedDestination, BLOCKED_MESSAGE, FLAT_BACKFIRE_CAD, FLAT_ONLY_MESSAGE, isFlatBackfire, flatRateFor, isOversize, oversizeMessage } from '../../../lib/shipping'
 
 let FLAT_ADD = 0 // montant fixe Backfire ajoute au tarif calcule (par requete)
 function one(amount, days) {
@@ -26,11 +26,11 @@ export async function POST(req) {
   if (items.some(isOversize)) return Response.json({ rates: [], error: oversizeMessage(items) })
 
   // Briquets Backfire : 35 $ par vehicule, Canada et USA seulement (ordre d'Alex, 2026-12-05)
-  const flat = items.filter(isFlatBackfire)
-  FLAT_ADD = flat.reduce((a, i) => a + FLAT_BACKFIRE_CAD * i.qty, 0)
+  const flat = items.filter(i => flatRateFor(i) != null)
+  FLAT_ADD = flat.reduce((a, i) => a + flatRateFor(i) * i.qty, 0)
   if (flat.length) {
     if (toCountry !== 'CA' && toCountry !== 'US') return Response.json({ rates: [], error: FLAT_ONLY_MESSAGE })
-    const rest = items.filter(i => !isFlatBackfire(i))
+    const rest = items.filter(i => flatRateFor(i) == null)
     if (!rest.length) return one(0, toCountry === 'US' ? '7-14 business days' : '5-14 business days')
     items.length = 0; items.push(...rest)
   }
