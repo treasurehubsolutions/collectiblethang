@@ -3,7 +3,10 @@ import { useState, useEffect, useRef } from 'react'
 import { useCart } from '../../components/CartProvider'
 import { useLang } from '../../components/LangProvider'
 import Link from 'next/link'
-import { freeShippingSubtotal } from '../../lib/shipping'
+
+// Pays du monde (codes) ; le serveur refuse ceux qu'eBay exclut pour l'article
+const WORLD = 'AF AL DZ AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR VG BN BG BF BI KH CM CV KY CF TD CL CN CO KM CG CD CK CR CI HR CY CZ DK DJ DM DO EC EG SV GQ ER EE ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GT GG GN GW GY HT HN HK HU IS IN ID IQ IE IM IL IT JM JP JE JO KZ KE KI KR KW KG LA LV LB LS LR LY LI LT LU MO MK MG MW MY MV ML MT MQ MR MU YT MX MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NO OM PK PS PA PG PY PE PH PL PT QA RE RO RU RW SH KN LC PM VC WS SM SA SN RS SC SL SG SK SI SB SO ZA ES LK SD SR SJ SZ SE CH TW TJ TZ TH TL TG TO TT TN TR TM TC TV UG UA AE GB UY UZ VU VA VE VN WF YE ZM ZW'.split(' ')
+const needsPostal = c => c === 'CA' || c === 'US'
 
 const CA_PROVINCES = [
   ['QC','Québec'],['ON','Ontario'],['BC','British Columbia'],['AB','Alberta'],
@@ -48,16 +51,12 @@ export default function CheckoutPage() {
 
   const totalValue = subtotal ?? items.reduce((a,i) => a + i.price * i.qty, 0)
   const discountedValue = totalValue - (promoDiscount || 0)
-  // Livraison gratuite : decidee par le serveur (/api/shipping). Au Canada seulement, et seuls les articles
-  // de moins de 150 $ (pas les Brick Shop) comptent pour le seuil (ordre d'Alex, 2026-12-06)
-  const freeShip = country === 'CA' && selectedRate?.service === 'free'
-  const freeBase = freeShippingSubtotal(items)
-  const shippingCost = freeShip ? 0 : (selectedRate ? parseFloat(selectedRate.amount) : null)
+  const shippingCost = selectedRate ? parseFloat(selectedRate.amount) : null
   const grandTotal = discountedValue + (shippingCost || 0)
 
   async function fetchRates(p, c, prov) {
     const cleanPostal = p.replace(/\s/g,'').toUpperCase()
-    if (!cleanPostal || cleanPostal.length < 5) return
+    if (needsPostal(c) && cleanPostal.length < 5) return
     setLoadingRates(true)
     setRateError('')
     setRates([])
@@ -71,11 +70,7 @@ export default function CheckoutPage() {
       const data = await res.json()
       if (data.rates && data.rates.length > 0) {
         setRates(data.rates)
-        if (data.free) {
-          setSelectedRate({ amount: '0.00', name: '🎉 Free Shipping', service: 'free' })
-        } else {
-          setSelectedRate(data.rates[0])
-        }
+        setSelectedRate(data.rates[0])
       } else {
         setRateError(data.error || t('Impossible de calculer la livraison. Veuillez réessayer.', 'Could not get rates. Please try again.'))
       }
@@ -88,7 +83,7 @@ export default function CheckoutPage() {
   // Panier modifie sur la page de paiement : recalculer la livraison pour que le total affiche reste juste
   useEffect(() => {
     const clean = postal.replace(/\s/g,'')
-    if (items.length && (clean.length >= 6 || (country === 'US' && clean.length >= 5))) fetchRates(postal, country, province)
+    if (items.length && (!needsPostal(country) || clean.length >= 6 || (country === 'US' && clean.length >= 5))) fetchRates(postal, country, province)
   }, [items])
 
   function handlePostalChange(val) {
@@ -96,7 +91,7 @@ export default function CheckoutPage() {
     if (timerRef.current) clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
       const clean = val.replace(/\s/g,'')
-      if (clean.length >= 6 || (country === 'US' && clean.length >= 5)) {
+      if (!needsPostal(country) || clean.length >= 6 || (country === 'US' && clean.length >= 5)) {
         fetchRates(val, country, province)
       }
     }, 800)
@@ -110,20 +105,20 @@ export default function CheckoutPage() {
 
   function handleCountryChange(val) {
     setCountry(val)
-    setProvince(val === 'CA' ? 'QC' : 'NY')
+    setProvince(val === 'CA' ? 'QC' : val === 'US' ? 'NY' : '')
     setPostal('')
     setRates([])
     setSelectedRate(null)
+    setRateError('')
+    if (!needsPostal(val)) fetchRates('', val, '')
   }
 
   async function pay() {
     if (!name || !email) return alert(t('Veuillez entrer votre nom et votre courriel', 'Please fill in your name and email'))
-    if (!freeShip && !selectedRate) return alert(t('Veuillez entrer votre code postal pour calculer la livraison', 'Please enter your postal code to get shipping rates'))
+    if (!selectedRate) return alert(t('Veuillez entrer votre code postal pour calculer la livraison', 'Please enter your postal code to get shipping rates'))
     setLoading(true)
     try {
-      const shipping = freeShip
-        ? { cost: 0, label: 'Free Shipping' }
-        : { cost: parseFloat(selectedRate.amount), label: selectedRate.name }
+      const shipping = { cost: parseFloat(selectedRate.amount), label: selectedRate.name }
       const customerInfo = { name, email, address, city, province, country, postal }
       const res = await fetch('/api/checkout', {
         method: 'POST',
@@ -180,38 +175,32 @@ export default function CheckoutPage() {
             <select id="co-country" autoComplete="country" value={country} onChange={e=>handleCountryChange(e.target.value)} style={inputStyle}>
               <option value="CA">🇨🇦 Canada</option>
               <option value="US">{t('🇺🇸 États-Unis', '🇺🇸 United States')}</option>
+              {WORLD.map(c => [c, new Intl.DisplayNames([lang === 'fr' ? 'fr' : 'en'], { type: 'region' }).of(c)])
+                .sort((a, b) => a[1].localeCompare(b[1]))
+                .map(([c, n]) => <option key={c} value={c}>{n}</option>)}
             </select>
           </div>
 
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:12}}>
-            <div>
+            {needsPostal(country) && <div>
               <label htmlFor="co-province" style={labelStyle}>{country==='CA'?'Province':t('État', 'State')}</label>
               <select id="co-province" autoComplete="address-level1" value={province} onChange={e=>handleProvinceChange(e.target.value)} style={inputStyle}>
                 {(country==='CA'?CA_PROVINCES:US_STATES).map(([code,name])=>(
                   <option key={code} value={code}>{name}</option>
                 ))}
               </select>
-            </div>
+            </div>}
             <div>
               <label htmlFor="co-postal" style={labelStyle}>{t('Code postal / ZIP *', 'Postal / ZIP *')}</label>
               <input id="co-postal" autoComplete="postal-code" value={postal} onChange={e=>handlePostalChange(e.target.value)}
-                placeholder={country==='CA'?'G8T 2K4':'10001'} style={inputStyle}/>
+                placeholder={country==='CA'?'G8T 2K4':country==='US'?'10001':''} style={inputStyle}/>
             </div>
           </div>
 
           <div style={{marginTop:20}}>
             <div style={{fontSize:12,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.1em',color:'#9a9aa8',marginBottom:10}}>{t('Mode de livraison', 'Shipping Method')}</div>
 
-            {freeShip ? (
-              <div style={{background:'rgba(74,222,128,.08)',border:'1px solid rgba(74,222,128,.25)',borderRadius:8,padding:'14px 16px',display:'flex',alignItems:'center',gap:10}}>
-                <span style={{fontSize:20}}>🎉</span>
-                <div>
-                  <div style={{fontWeight:700,color:'#4ade80',fontSize:13}}>{t('Livraison gratuite !', 'Free Shipping!')}</div>
-                  <div style={{fontSize:11,color:'#9a9aa8'}}>{t('Votre commande est admissible à la livraison gratuite', 'Your order qualifies for free shipping')}</div>
-                </div>
-                <div style={{marginLeft:'auto',fontFamily:'Bebas Neue',fontSize:18,color:'#4ade80'}}>{t('GRATUIT', 'FREE')}</div>
-              </div>
-            ) : loadingRates ? (
+            {loadingRates ? (
               <div style={{background:'#0f0f1c',border:'1px solid #1c1c30',borderRadius:8,padding:'16px',textAlign:'center',color:'#9a9aa8',fontSize:13}}>⏳ {t('Calcul des frais de livraison...', 'Getting shipping rates...')}</div>
             ) : rates.length > 0 ? (
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
@@ -219,7 +208,7 @@ export default function CheckoutPage() {
                   <label key={i} style={{display:'flex',alignItems:'center',gap:12,background:selectedRate?.service===rate.service?'rgba(204,17,0,.08)':'#0f0f1c',border:`1px solid ${selectedRate?.service===rate.service?'#cc1100':'#1c1c30'}`,borderRadius:8,padding:'12px 14px',cursor:'pointer'}}>
                     <input type="radio" name="rate" checked={selectedRate?.service===rate.service} onChange={()=>setSelectedRate(rate)} style={{accentColor:'#cc1100'}}/>
                     <div style={{flex:1}}>
-                      <div style={{fontSize:13,fontWeight:600,color:'#ddd'}}>{rate.service === 'free' ? t('🎉 Livraison gratuite', '🎉 Free Shipping') : t('Livraison standard', 'Standard shipping')}</div>
+                      <div style={{fontSize:13,fontWeight:600,color:'#ddd'}}>{t('Livraison standard', 'Standard shipping')}</div>
                       <div style={{fontSize:11,color:'#9a9aa8',marginTop:2}}>{t(String(rate.days || '').replace('business days', 'jours ouvrables'), rate.days)}</div>
                     </div>
                     <div style={{fontFamily:'Bebas Neue',fontSize:18,color:'#d4a800'}}>CA${parseFloat(rate.amount).toFixed(2)}</div>
@@ -233,8 +222,8 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <button onClick={pay} disabled={loading || (!selectedRate && !freeShip) || !name || !email}
-            style={{width:'100%',background:'#cc1100',color:'#fff',border:'none',borderRadius:8,padding:'16px',fontWeight:800,fontSize:16,cursor:'pointer',marginTop:20,opacity:(loading||(!selectedRate&&!freeShip)||!name||!email)?0.6:1}}>
+          <button onClick={pay} disabled={loading || !selectedRate || !name || !email}
+            style={{width:'100%',background:'#cc1100',color:'#fff',border:'none',borderRadius:8,padding:'16px',fontWeight:800,fontSize:16,cursor:'pointer',marginTop:20,opacity:(loading||!selectedRate||!name||!email)?0.6:1}}>
             {loading ? t('Redirection...', 'Redirecting...') : `💳 ${t('PAYER', 'PAY')} — CA$${grandTotal.toFixed(2)}`}
           </button>
           <div style={{textAlign:'center',fontSize:11,color:'#444',marginTop:8}}>🔒 {t('Paiement sécurisé par Stripe (SSL)', 'Secured by Stripe SSL')}</div>
@@ -273,9 +262,6 @@ export default function CheckoutPage() {
                   {shippingCost===null ? '—' : shippingCost===0 ? t('GRATUIT', 'FREE') : `CA$${shippingCost.toFixed(2)}`}
                 </span>
               </div>
-              {country === 'CA' && !freeShip && freeBase < 150 && (
-                <div style={{fontSize:10,color:'#9a9aa8',textAlign:'right'}}>{t(`Ajoutez CA$${(150-freeBase).toFixed(2)} pour la livraison gratuite`, `Add CA$${(150-freeBase).toFixed(2)} more for free shipping`)}</div>
-              )}
               <div style={{borderTop:'1px solid #1c1c30',paddingTop:8,display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
                 <span style={{fontWeight:700,color:'#eee'}}>Total</span>
                 <span style={{fontFamily:'Bebas Neue',fontSize:26,color:'#d4a800'}}>CA${grandTotal.toFixed(2)}</span>

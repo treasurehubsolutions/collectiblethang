@@ -29,8 +29,8 @@ const SECTIONS = [
   {
     t: ['Shipping', 'Livraison'],
     b: [
-      'We ship from Quebec to Canada and the United States. Rates, free-shipping thresholds, delivery times and customs information are on the Shipping & Returns page. Delivery times are estimates and are not guaranteed.',
-      'Nous expédions du Québec vers le Canada et les États-Unis. Les tarifs, seuils de livraison gratuite, délais et renseignements sur les douanes se trouvent sur la page Livraison & Retours. Les délais sont des estimations et ne sont pas garantis.',
+      'We ship from Quebec to Canada, the United States and other countries. Rates, delivery times and customs information are on the Shipping & Returns page. Delivery times are estimates and are not guaranteed.',
+      'Nous expédions du Québec vers le Canada, les États-Unis et d’autres pays. Les tarifs, délais et renseignements sur les douanes se trouvent sur la page Livraison & Retours. Les délais sont des estimations et ne sont pas garantis.',
     ],
   },
   {

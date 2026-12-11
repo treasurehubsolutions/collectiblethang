@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic'
 import { createClient } from '@supabase/supabase-js'
 import { cleanTitle, feedCondition, fallbackDescription, isPresale, cleanDescription, isKnockoff } from '../../../lib/seo'
-import { usCartRate, FREE_SHIPPING_MIN_CAD } from '../../../lib/shipping'
+import { feedShipping } from '../../../lib/pricing'
 
 const SITE_URL = 'https://theshelfcartel.com'
 
@@ -35,7 +35,7 @@ export async function GET() {
   while (true) {
     const { data, error } = await supabase
       .from('products')
-      .select('id, title, price, category, condition, photos, description, weight')
+      .select('id, title, price, category, condition, photos, description, weight, ebay_id')
       .eq('enabled', true)
       .gt('stock', 0)
       .order('id')
@@ -51,11 +51,10 @@ export async function GET() {
   console.log(`Feed: ${all.length} total enabled, ${valid.length} with photos/price`)
 
   const items = valid.map(p => {
-    const isSmall = ['Hot Wheels', 'Hot Wheels Premium', 'Matchbox'].includes(p.category)
-
-    const free = Number(p.price) >= FREE_SHIPPING_MIN_CAD
-    const shipCA = free ? '0.00' : isSmall ? '12.99' : '24.99'
-    const shipUS = usCartRate([p]).toFixed(2) // USA : jamais gratuit (ordre d'Alex, 2026-12-04)
+    
+    // Meme calcul qu'au paiement (reglages eBay) : Canada = province la plus chere, USA = tarif eBay
+    const shipCA = feedShipping(p, 'CA').toFixed(2)
+    const shipUS = feedShipping(p, 'US').toFixed(2)
 
     const additionalImages = (p.photos || []).slice(1, 10)
       .map(url => `<g:additional_image_link>${escapeXml(url)}</g:additional_image_link>`)

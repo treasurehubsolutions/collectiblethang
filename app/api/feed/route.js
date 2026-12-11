@@ -3,7 +3,7 @@ export const fetchCache = 'force-no-store'
 export const revalidate = 0
 import { createClient } from '@supabase/supabase-js'
 import { cleanTitle, guessBrand, feedCondition, fallbackDescription, isPresale, cleanDescription, isKnockoff } from '../../../lib/seo'
-import { usCartRate, FREE_SHIPPING_MIN_CAD } from '../../../lib/shipping'
+import { feedShipping } from '../../../lib/pricing'
 
 const SITE_URL = 'https://theshelfcartel.com'
 const DEFAULT_CONDITION = 'new'
@@ -54,13 +54,10 @@ export async function GET() {
   console.log(`Feed: ${all.length} total enabled, ${valid.length} with photos/price`)
 
   const items = valid.map(p => {
-    const isSmall = ['Hot Wheels', 'Hot Wheels Premium', 'Matchbox'].includes(p.category)
-
-    // Livraison gratuite au paiement a partir du seuil : la declarer aussi a Google
-    const free = Number(p.price) >= FREE_SHIPPING_MIN_CAD
-    const shipCA = free ? '0.00' : isSmall ? '12.99' : '24.99'
-    // Meme calcul qu'au paiement : le port declare a Google ne doit pas etre inferieur au port facture
-    const shipUS = usCartRate([p]).toFixed(2) // USA : jamais gratuit (ordre d'Alex, 2026-12-04)
+    
+    // Meme calcul qu'au paiement (reglages eBay) : Canada = province la plus chere, USA = tarif eBay
+    const shipCA = feedShipping(p, 'CA').toFixed(2)
+    const shipUS = feedShipping(p, 'US').toFixed(2)
 
     const additionalImages = (p.photos || []).slice(1, 10)
       .map(url => `<g:additional_image_link>${escapeXml(url)}</g:additional_image_link>`)
